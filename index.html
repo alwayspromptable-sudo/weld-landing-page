@@ -113,16 +113,70 @@
       animation: blinkCaret 0.9s steps(1) infinite;
     }
 
-    /* Toast */
-    #copy-toast {
-      transition: opacity 0.22s ease, transform 0.22s ease;
+    /* Logo marquee */
+    .logo-marquee { position: relative; }
+    .logo-track {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: max-content;
+      padding: 8px 24px;
+      animation: logoScroll 38s linear infinite;
     }
+    .logo-marquee:hover .logo-track { animation-play-state: paused; }
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border: 1px solid #E4E4E7;
+      border-radius: 16px;
+      background: #FFFFFF;
+      box-shadow: 0 8px 24px -20px rgba(24,24,27,0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+    .logo-pill:hover {
+      transform: translateY(-3px);
+      border-color: #93C5FD;
+      box-shadow: 0 16px 30px -20px rgba(29,78,216,0.35);
+    }
+    .logo-img { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; }
+    .logo-name { font-size: 14px; font-weight: 600; color: #18181B; letter-spacing: -0.01em; }
+    .logo-marquee-fade {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 90px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .logo-marquee-fade-left { left: 0; background: linear-gradient(to right, #FAF9F6, rgba(250,249,246,0)); }
+    .logo-marquee-fade-right { right: 0; background: linear-gradient(to left, #FAF9F6, rgba(250,249,246,0)); }
+    @keyframes logoScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Liveliness */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-card { animation: floatY 7s ease-in-out infinite; }
+    .hero-glow {
+      position: absolute; width: 420px; height: 420px; border-radius: 9999px;
+      background: radial-gradient(circle, rgba(29,78,216,0.12) 0%, rgba(29,78,216,0.0) 72%);
+      filter: blur(10px); pointer-events: none;
+    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .live-dot, .typing-caret::after { animation: none !important; }
-      .hl-word, .step-card, #copy-toast { transition: none !important; }
-      #weld-left-card, #weld-right-stack, #weld-scroll-bar, #demo-scrubber { transition: none !important; }
+      .live-dot, .typing-caret::after, .logo-track, .float-card { animation: none !important; }
+      .hl-word, .step-card, .reveal, .logo-pill { transition: none !important; }
+      #weld-left-card, #weld-right-stack, #weld-scroll-bar { transition: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
@@ -144,15 +198,14 @@
       </a>
 
       <nav class="hidden items-center gap-7 text-sm font-medium text-muted md:flex" aria-label="Primary navigation">
-        <a href="#the-weld" class="transition hover:text-ink">How It Welds</a>
-        <a href="#desktop-mockup" class="transition hover:text-ink">Desktop Mockup</a>
-        <a href="#workflow" class="transition hover:text-ink">Workflow</a>
+        <a href="#the-weld" class="transition hover:text-ink">How it works</a>
+        <a href="#desktop-mockup" class="transition hover:text-ink">Live example</a>
         <a href="#integrations" class="transition hover:text-ink">Integrations</a>
-        <a href="#custom-stack" class="transition hover:text-ink">Custom Stack</a>
       </nav>
 
-      <a href="#contact" class="inline-flex items-center justify-center rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cobaltDark focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
-        Book a 10-min Check
+      <a href="tel:+13178839690" class="inline-flex items-center justify-center gap-2 rounded-lg bg-cobalt px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cobaltDark focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper" aria-label="Call Weld at (317) 883-9690">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>(317) 883-9690</span>
       </a>
     </div>
   </header>
@@ -162,6 +215,8 @@
          2. HERO SECTION - BIGGER INTERACTIVE APP-NODE CANVAS
     ========================================================== -->
     <section class="relative overflow-hidden border-b border-line paper-grid">
+      <div class="hero-glow" style="top:-60px; right:8%;"></div>
+      <div class="hero-glow" style="bottom:40px; left:5%; width:280px; height:280px; background:radial-gradient(circle, rgba(29,78,216,0.09) 0%, rgba(29,78,216,0.0) 72%);"></div>
       <div class="relative min-h-[640px] lg:min-h-[700px] flex items-center" id="hero-stage">
         <!-- 60fps Interactive Canvas -->
         <canvas id="weld-canvas" class="absolute inset-0 h-full w-full pointer-events-auto cursor-crosshair" role="img" aria-label="Interactive diagram showing apps connected by Weld" tabindex="0"></canvas>
@@ -177,40 +232,40 @@
 
         <!-- Foreground Hero Copy -->
         <div class="relative z-10 mx-auto max-w-6xl w-full px-4 py-16 sm:px-6 lg:py-20 pointer-events-none">
-          <div class="max-w-2xl rounded-2xl border border-line bg-paper/90 p-6 shadow-[0_20px_50px_-24px_rgba(24,24,27,0.18)] backdrop-blur-md sm:p-9 pointer-events-auto">
+          <div class="max-w-2xl rounded-2xl border border-line bg-paper/90 p-6 shadow-[0_20px_50px_-24px_rgba(24,24,27,0.18)] backdrop-blur-md sm:p-9 pointer-events-auto float-card">
             <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-cobalt/20 bg-cobaltSoft px-3 py-1 text-xs font-semibold text-cobalt">
               <span class="h-2 w-2 rounded-full bg-cobalt live-dot"></span>
-              Custom Integration Software &middot; Human-in-the-Loop
+              Custom software for real operations
             </div>
 
             <h1 class="text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
-              Custom software that welds the apps you already use.
+              Your apps, finally working together.
             </h1>
 
             <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-              Zero rip-and-replace. We plug directly into your <span class="font-medium text-ink">email, ERP, CRM, and Slack</span> so your team stops re-typing POs, quotes, and urgent inbox messages-with <span class="font-medium text-ink">human signoff</span> before anything sends.
+              Weld connects the tools you already use so orders, quotes, and messages move automatically - with you approving anything important before it goes out.
             </p>
 
             <div class="mt-7 flex flex-wrap items-center gap-3">
-              <a href="#the-weld" class="inline-flex items-center gap-2 rounded-lg bg-cobalt px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-cobaltDark">
-                Watch It Weld on Scroll
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              <a href="tel:+13178839690" class="inline-flex items-center gap-2 rounded-lg bg-cobalt px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cobaltDark">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Call (317) 883-9690
               </a>
-              <a href="#desktop-mockup" class="inline-flex items-center gap-2 rounded-lg border border-lineStrong bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:border-ink">
-                Play Live Demo
+              <a href="#the-weld" class="inline-flex items-center gap-2 rounded-lg border border-lineStrong bg-white px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-ink hover:bg-stonePaper">
+                See how it works
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
               </a>
             </div>
 
-            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-4 font-mono text-xs text-muted">
-              <span class="flex items-center gap-1.5"><span class="text-cobalt font-bold">&#10003;</span> No new software to learn</span>
-              <span class="flex items-center gap-1.5"><span class="text-cobalt font-bold">&#10003;</span> Deterministic rule checks</span>
-              <span class="flex items-center gap-1.5"><span class="text-cobalt font-bold">&#10003;</span> draft_staging safety gate</span>
+            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-muted">
+              <span class="flex items-center gap-2"><span class="text-cobalt font-bold">&#10003;</span> Works with the tools you already have</span>
+              <span class="flex items-center gap-2"><span class="text-cobalt font-bold">&#10003;</span> Nothing goes out without your approval</span>
             </div>
           </div>
 
-          <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white/85 px-3.5 py-1.5 font-mono text-[11px] text-muted backdrop-blur-sm">
-            <span class="inline-block h-1.5 w-1.5 rounded-full bg-cobalt"></span>
-            Move your cursor or hover/click any app node to inspect live weld connections
+          <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white/85 px-3.5 py-1.5 text-xs text-muted backdrop-blur-sm shadow-sm">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-cobalt live-dot"></span>
+            Hover the map - see how your tools connect
           </p>
         </div>
       </div>
@@ -225,9 +280,9 @@
           <!-- Section Header + Live Status Pill -->
           <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Scroll-Driven &middot; The Weld</p>
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">How it works</p>
               <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
-                Scroll to watch your apps weld together.
+                Watch messy input turn into clean, approved work.
               </h2>
             </div>
 
@@ -331,12 +386,7 @@
             </div>
           </div>
 
-          <!-- Mobile-only checkpoint note -->
-          <div class="mt-4 flex justify-center md:hidden">
-            <span id="mobile-checkpoint" class="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 font-mono text-[11px] font-medium text-amber-900">
-              Scroll to weld Email &rarr; ERP, CRM &amp; Slack
-            </span>
-          </div>
+
         </div>
       </div>
     </section>
@@ -344,33 +394,22 @@
     <!-- =========================================================
          4. AUTO-PLAYING ANIMATED DEMO / VIDEO-STYLE DESKTOP MOCKUP
     ========================================================== -->
-    <section id="desktop-mockup" class="border-b border-line bg-paper py-20 sm:py-24">
+    <section id="desktop-mockup" class="border-b border-line bg-paper py-20 sm:py-24 reveal">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-2xl">
-            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Interactive Product Demo</p>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">See it in action</p>
             <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Watch it run live, or click into every field yourself.
+              Click around. This is what it feels like.
             </h2>
             <p class="mt-3 text-base text-muted">
-              A video-style walkthrough right inside a browser window. Toggle <span class="font-medium text-ink">Auto-Play Demo</span>, switch <span class="font-medium text-ink">Before vs. After</span>, hover fields to trace their source, edit flagged values inline, and click <span class="font-medium text-ink">Sign Off &amp; Send</span>.
+              Switch between before and after, open a flagged field, and approve the result yourself.
             </p>
           </div>
 
-          <!-- Demo Playback Controls -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button id="btn-autoplay" type="button" class="inline-flex items-center gap-2 rounded-lg border border-cobalt bg-cobaltSoft px-3.5 py-2 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white">
-              <span id="autoplay-dot" class="h-2 w-2 rounded-full bg-cobalt live-dot"></span>
-              <span id="autoplay-label">Auto-Play: ON</span>
-            </button>
-            <button id="btn-replay" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-lineStrong bg-white px-3 py-2 text-xs font-semibold text-ink transition hover:border-ink">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-              Replay
-            </button>
-            <div class="inline-flex rounded-xl border border-lineStrong bg-white p-1 shadow-sm" role="group" aria-label="Before or After toggle">
-              <button id="btn-mode-before" type="button" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition">Before</button>
-              <button id="btn-mode-after" type="button" class="rounded-lg bg-cobalt px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition">After (Weld)</button>
-            </div>
+          <div class="inline-flex rounded-xl border border-lineStrong bg-white p-1 shadow-sm self-start" role="group" aria-label="Before or After toggle">
+            <button id="btn-mode-before" type="button" class="rounded-lg px-4 py-2 text-xs font-semibold transition">Before</button>
+            <button id="btn-mode-after" type="button" class="rounded-lg bg-cobalt px-4 py-2 text-xs font-semibold text-white shadow-sm transition">With Weld</button>
           </div>
         </div>
 
@@ -398,35 +437,28 @@
 
             <div id="chrome-badge" class="inline-flex items-center gap-1.5 rounded-full bg-cobaltSoft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cobalt">
               <span class="h-1.5 w-1.5 rounded-full bg-cobalt live-dot"></span>
-              draft_staging
+              Waiting for approval
             </div>
           </div>
 
-          <!-- Progress Scrubber Bar (Video Feel) -->
-          <div class="h-1 w-full bg-line">
-            <div id="demo-scrubber" class="gpu-layer h-full w-full origin-left bg-cobalt transition-transform duration-150" style="transform: scaleX(0);"></div>
-          </div>
 
           <!-- Dynamic Viewport -->
           <div id="desktop-viewport" class="min-h-[430px] p-4 sm:p-6 bg-paper"></div>
         </div>
 
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted">
-          <span id="demo-caption" aria-live="polite">Tip: Hover any extracted field to see its source, or click a flagged warning to edit inline.</span>
-          <span>Synthetic sample data &middot; zero customer PII</span>
-        </div>
+        <p id="demo-caption" aria-live="polite" class="mt-3 text-sm text-muted">Tip: click a highlighted warning to fix it, then hit approve.</p>
       </div>
     </section>
 
     <!-- =========================================================
          5. SCROLL-LINKED HIGHLIGHTING STORY & SAFETY (HUMAN TOUCH)
     ========================================================== -->
-    <section id="workflow" class="border-b border-line bg-stonePaper py-20 sm:py-28">
+    <section id="workflow" class="border-b border-line bg-stonePaper py-20 sm:py-28 reveal">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="max-w-3xl">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Why It Works &amp; Why It Is Safe</p>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Built for real work</p>
           <h2 id="scroll-lead" class="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
-            Software should respect how real teams work. Weld never guesses silently-every step runs deterministic checks before a human signs off.
+            It handles the busywork. You keep the final say.
           </h2>
         </div>
 
@@ -439,13 +471,10 @@
               <span class="step-dot absolute -left-[27px] top-8 flex h-4 w-4 items-center justify-center rounded-full border-2 border-lineStrong bg-paper transition-colors sm:-left-[43px] sm:h-5 sm:w-5">
                 <span class="h-1.5 w-1.5 rounded-full bg-transparent"></span>
               </span>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-xs font-semibold text-cobalt">01. PLUG IN WITHOUT DISRUPTION</span>
-                <span class="rounded-md bg-white px-2.5 py-1 font-mono text-[11px] text-muted border border-line">Peer-to-peer build</span>
-              </div>
-              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Built around your existing tools and habits.</h3>
+              <span class="font-mono text-xs font-semibold text-cobalt">01. FITS RIGHT IN</span>
+              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Works with the tools you already use.</h3>
               <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted hl-paragraph">
-                You do not need an expensive IT overhaul or a new dashboard for everyone to learn. Weld quietly listens to inbound email, PDFs, Slack, and forms-then prepares clean records for the ERP, CRM, and spreadsheets you already run.
+                No new system to learn. Weld reads the emails, PDFs, and messages you already get and puts the details where they belong.
               </p>
             </article>
 
@@ -453,13 +482,10 @@
               <span class="step-dot absolute -left-[27px] top-8 flex h-4 w-4 items-center justify-center rounded-full border-2 border-lineStrong bg-paper transition-colors sm:-left-[43px] sm:h-5 sm:w-5">
                 <span class="h-1.5 w-1.5 rounded-full bg-transparent"></span>
               </span>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-xs font-semibold text-cobalt">02. DETERMINISTIC RULE CHECKS</span>
-                <span class="rounded-md bg-white px-2.5 py-1 font-mono text-[11px] text-muted border border-line">Code verifies AI</span>
-              </div>
-              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Explicit checks catch bad dates, missing weights, and duplicates.</h3>
+              <span class="font-mono text-xs font-semibold text-cobalt">02. CHECKED BEFORE IT MOVES</span>
+              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Mistakes get caught before they cause problems.</h3>
               <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted hl-paragraph">
-                AI is great at reading messy emails, but ordinary deterministic code enforces the rules: duplicate PO detection, ship-date conflicts, missing freight weights, quantity mismatches, and pricing tiers-logged in a clear audit trail.
+                Missing details, wrong dates, duplicates - Weld flags them so your team sees the issue before it becomes a real one.
               </p>
             </article>
 
@@ -467,13 +493,10 @@
               <span class="step-dot absolute -left-[27px] top-8 flex h-4 w-4 items-center justify-center rounded-full border-2 border-lineStrong bg-paper transition-colors sm:-left-[43px] sm:h-5 sm:w-5">
                 <span class="h-1.5 w-1.5 rounded-full bg-transparent"></span>
               </span>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-xs font-semibold text-cobalt">03. DRAFT_STAGING &amp; HUMAN SIGNOFF</span>
-                <span class="rounded-md bg-cobaltSoft px-2.5 py-1 font-mono text-[11px] font-semibold text-cobalt">draft_staging</span>
-              </div>
-              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Your team holds the final key before anything goes live.</h3>
+              <span class="font-mono text-xs font-semibold text-cobalt">03. YOU APPROVE IT</span>
+              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Nothing goes out until a person says yes.</h3>
               <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted hl-paragraph">
-                Proposed orders, quote replies, and urgent escalations pause cleanly in staging. Operators review the diff, fix any warning inline, and click Sign Off-keeping human judgment firmly in charge of customer trust.
+                Every action waits for your signoff. Your team stays in control.
               </p>
             </article>
           </div>
@@ -482,168 +505,191 @@
     </section>
 
     <!-- =========================================================
-         6. "NO NEED TO SWITCH YOUR SOFTWARE" - INTERACTIVE INTEGRATIONS
+         6. PLUGS INTO YOUR SYSTEMS - LOGO MARQUEE
     ========================================================== -->
-    <section id="integrations" class="border-b border-line bg-paper py-20 sm:py-24">
+    <section id="integrations" class="border-b border-line bg-paper py-20 sm:py-24 overflow-hidden reveal">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="max-w-3xl">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Works With Your Stack</p>
-          <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            No need to switch your software. Works with what you already have.
+        <div class="max-w-2xl mx-auto text-center">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Plugs into your systems</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Works with the tools you already run.
           </h2>
           <p class="mt-3 text-base text-muted">
-            Hover or click any tool below to see what Weld plugs into and automates behind the scenes.
+            No switching. No new platform to learn. Weld connects what you already have.
           </p>
-        </div>
-
-        <!-- Logo / Monogram Grid -->
-        <div id="integrations-grid" class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"></div>
-
-        <!-- Active Preview Card -->
-        <div id="integration-preview" class="mt-6 flex flex-col gap-3 rounded-2xl border border-cobalt/30 bg-cobaltSoft/60 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div class="flex items-center gap-3.5">
-            <span id="int-prev-badge" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cobalt text-white font-mono text-sm font-bold shadow-sm">G/O</span>
-            <div>
-              <h3 id="int-prev-name" class="text-base font-bold text-ink">Gmail / Outlook</h3>
-              <p id="int-prev-desc" class="text-sm text-muted">Reads inbound POs, quote requests, and urgent threads automatically.</p>
-            </div>
-          </div>
-          <span class="self-start rounded-full border border-cobalt/20 bg-white px-3 py-1 font-mono text-[11px] font-semibold text-cobalt sm:self-auto">
-            Ready to Weld
-          </span>
         </div>
       </div>
-    </section>
 
-    <!-- =========================================================
-         7. INTERACTIVE CUSTOM STACK CONFIGURATOR + CTA
-    ========================================================== -->
-    <section id="custom-stack" class="border-b border-line bg-stonePaper py-20 sm:py-24">
+      <div class="mt-12 logo-marquee relative">
+        <div class="logo-marquee-fade logo-marquee-fade-left" aria-hidden="true"></div>
+        <div class="logo-marquee-fade logo-marquee-fade-right" aria-hidden="true"></div>
+        <div class="logo-track" id="logo-track">
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=gmail.com&sz=128" alt="Gmail logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Gmail</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=outlook.com&sz=128" alt="Outlook logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Outlook</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="Slack logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Slack</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=netsuite.com&sz=128" alt="NetSuite logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">NetSuite</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=sap.com&sz=128" alt="SAP logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">SAP</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=quickbooks.intuit.com&sz=128" alt="QuickBooks logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">QuickBooks</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=salesforce.com&sz=128" alt="Salesforce logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Salesforce</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=hubspot.com&sz=128" alt="HubSpot logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">HubSpot</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=shopify.com&sz=128" alt="Shopify logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Shopify</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=stripe.com&sz=128" alt="Stripe logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Stripe</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=zendesk.com&sz=128" alt="Zendesk logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Zendesk</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=teams.microsoft.com&sz=128" alt="Microsoft Teams logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Microsoft Teams</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=xero.com&sz=128" alt="Xero logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Xero</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=sheets.google.com&sz=128" alt="Google Sheets logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Google Sheets</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=gmail.com&sz=128" alt="Gmail logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Gmail</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=outlook.com&sz=128" alt="Outlook logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Outlook</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="Slack logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Slack</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=netsuite.com&sz=128" alt="NetSuite logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">NetSuite</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=sap.com&sz=128" alt="SAP logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">SAP</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=quickbooks.intuit.com&sz=128" alt="QuickBooks logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">QuickBooks</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=salesforce.com&sz=128" alt="Salesforce logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Salesforce</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=hubspot.com&sz=128" alt="HubSpot logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">HubSpot</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=shopify.com&sz=128" alt="Shopify logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Shopify</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=stripe.com&sz=128" alt="Stripe logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Stripe</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=zendesk.com&sz=128" alt="Zendesk logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Zendesk</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=teams.microsoft.com&sz=128" alt="Microsoft Teams logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Microsoft Teams</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=xero.com&sz=128" alt="Xero logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Xero</span>
+          </div>
+          <div class="logo-pill">
+            <img src="https://www.google.com/s2/favicons?domain=sheets.google.com&sz=128" alt="Google Sheets logo" width="28" height="28" loading="lazy" class="logo-img" />
+            <span class="logo-name">Google Sheets</span>
+          </div>
+        </div>
+      </div>
+
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="max-w-2xl">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Custom Stack Configurator</p>
-          <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Map your custom Weld blueprint.
-          </h2>
-          <p class="mt-3 text-base text-muted">
-            Click your existing apps and target workflows to generate a visual blueprint with a human signoff gate in the middle.
-          </p>
-        </div>
-
-        <div class="mt-10 grid gap-8 lg:grid-cols-12">
-          <div class="space-y-6 lg:col-span-6">
-            <div class="rounded-2xl border border-line bg-white p-6">
-              <h3 class="text-sm font-semibold text-ink">1. Toggle your existing apps</h3>
-              <div class="mt-4 flex flex-wrap gap-2" id="cfg-apps">
-                <button type="button" data-app="Email" class="cfg-app active rounded-lg border border-cobalt bg-cobaltSoft px-3.5 py-2 text-sm font-medium text-cobalt transition">Email</button>
-                <button type="button" data-app="ERP" class="cfg-app active rounded-lg border border-cobalt bg-cobaltSoft px-3.5 py-2 text-sm font-medium text-cobalt transition">ERP</button>
-                <button type="button" data-app="CRM" class="cfg-app active rounded-lg border border-cobalt bg-cobaltSoft px-3.5 py-2 text-sm font-medium text-cobalt transition">CRM</button>
-                <button type="button" data-app="Slack" class="cfg-app rounded-lg border border-lineStrong bg-paper px-3.5 py-2 text-sm font-medium text-ink transition hover:border-ink">Slack</button>
-                <button type="button" data-app="Sheets" class="cfg-app active rounded-lg border border-cobalt bg-cobaltSoft px-3.5 py-2 text-sm font-medium text-cobalt transition">Sheets</button>
-                <button type="button" data-app="Billing" class="cfg-app rounded-lg border border-lineStrong bg-paper px-3.5 py-2 text-sm font-medium text-ink transition hover:border-ink">Billing</button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-line bg-white p-6">
-              <h3 class="text-sm font-semibold text-ink">2. Toggle your workflows</h3>
-              <div class="mt-4 flex flex-wrap gap-2" id="cfg-wfs">
-                <button type="button" data-wf="Order & PO Intake" class="cfg-wf active rounded-lg border border-ink bg-ink px-3.5 py-2 text-sm font-medium text-white transition">Order &amp; PO Intake</button>
-                <button type="button" data-wf="Quotes & Follow-ups" class="cfg-wf rounded-lg border border-lineStrong bg-paper px-3.5 py-2 text-sm font-medium text-ink transition hover:border-ink">Quotes &amp; Follow-ups</button>
-                <button type="button" data-wf="Inbox Triage" class="cfg-wf active rounded-lg border border-ink bg-ink px-3.5 py-2 text-sm font-medium text-white transition">Inbox Triage</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Visual Blueprint Diagram -->
-          <div class="lg:col-span-6">
-            <div class="rounded-2xl border border-ink/15 bg-ink p-6 text-paper shadow-xl">
-              <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
-                <div>
-                  <p class="font-mono text-[10px] uppercase tracking-wider text-blue-300">Live Blueprint Diagram</p>
-                  <h3 class="text-lg font-bold text-white">Your Custom Weld Pipeline</h3>
-                </div>
-                <span class="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] text-white">draft_staging</span>
-              </div>
-
-              <!-- Visual Flow: Inputs -> Human Signoff Gate -> Outputs -->
-              <div class="mt-6 grid items-center gap-4 sm:grid-cols-3">
-                <div class="space-y-2">
-                  <p class="font-mono text-[10px] text-zinc-400">CONNECTED APPS</p>
-                  <div id="bp-visual-apps" class="flex flex-wrap gap-1.5"></div>
-                </div>
-
-                <div class="flex flex-col items-center justify-center rounded-xl border border-blue-400/40 bg-cobalt/20 p-4 text-center">
-                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-cobalt text-white font-bold text-xs">W</span>
-                  <p class="mt-2 font-mono text-[11px] font-bold text-white">Weld Gate</p>
-                  <p class="mt-0.5 font-mono text-[10px] text-blue-200">Rules + Human Signoff</p>
-                </div>
-
-                <div class="space-y-2">
-                  <p class="font-mono text-[10px] text-zinc-400">ACTIVE WORKFLOWS</p>
-                  <div id="bp-visual-wfs" class="flex flex-wrap gap-1.5"></div>
-                </div>
-              </div>
-
-              <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 font-mono text-xs text-zinc-300">
-                <span id="bp-summary">4 apps &middot; 2 workflows</span>
-                <span class="text-emerald-400">&#10003; Ready for 10-min check</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="mt-10 text-center text-sm text-muted">And many more. If your team uses it, Weld can probably connect it.</p>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="bg-paper py-20 sm:py-24">
+    <section id="contact" class="bg-stonePaper py-20 sm:py-24 reveal">
       <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <div class="rounded-3xl border border-lineStrong bg-white p-8 shadow-sm sm:p-12">
-          <span class="inline-flex items-center gap-2 rounded-full bg-cobaltSoft px-3 py-1 font-mono text-xs font-semibold text-cobalt">
-            Low-Pressure Discovery
-          </span>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Let's talk</p>
           <h2 class="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Book a 10-minute workflow check.
+            One call. We'll see if it's a fit.
           </h2>
           <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
-            No slide deck, no hard sell. Show us where your team loses time re-keying orders, quotes, or emails, and we will map how a custom Weld pipeline plugs straight into what you already use.
+            Tell us what's eating up your team's time. We'll tell you straight whether Weld can help.
           </p>
 
-          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="mailto:alwayspromptable@gmail.com?subject=Weld%2010-Minute%20Workflow%20Check" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cobalt px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cobaltDark sm:w-auto">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              alwayspromptable@gmail.com
+          <div class="mt-8 flex flex-col items-center justify-center gap-3">
+            <a href="tel:+13178839690" class="group inline-flex items-center justify-center gap-3 rounded-2xl bg-cobalt px-8 py-5 text-lg font-bold text-white shadow-lg shadow-cobalt/20 transition hover:bg-cobaltDark hover:-translate-y-0.5">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              (317) 883-9690
             </a>
-            <button id="copy-email-btn" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-lineStrong bg-paper px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-ink sm:w-auto">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copy email
-            </button>
+            <p class="text-sm text-muted">Call or text. Real person, real answer.</p>
+            <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-stonePaper px-4 py-2 text-xs text-muted">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 live-dot"></span>
+              Usually answers during business hours
+            </div>
           </div>
-          <p id="copy-toast" role="status" aria-live="polite" class="mt-3 font-mono text-xs text-cobalt opacity-0 translate-y-1 pointer-events-none">
-            Email copied to clipboard.
-          </p>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-line bg-stonePaper py-10">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted sm:flex-row sm:px-6">
-      <div class="flex items-center gap-2">
-        <span class="flex h-6 w-6 items-center justify-center rounded-md bg-ink text-paper text-xs font-bold">W</span>
+  <footer class="border-t border-line bg-paper py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-sm text-muted sm:flex-row sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="flex h-7 w-7 items-center justify-center rounded-md bg-ink text-paper text-xs font-bold">W</span>
         <span class="font-semibold text-ink">Weld</span>
-        <span class="text-lineStrong">|</span>
-        <span>Custom workflow integration software</span>
+        <span class="hidden sm:inline text-lineStrong">|</span>
+        <a href="tel:+13178839690" class="font-medium text-ink hover:text-cobalt transition">(317) 883-9690</a>
       </div>
       <div class="flex flex-wrap items-center gap-5">
-        <a href="#the-weld" class="hover:text-ink">How It Welds</a>
-        <a href="#desktop-mockup" class="hover:text-ink">Desktop Mockup</a>
-        <a href="#integrations" class="hover:text-ink">Integrations</a>
-        <a href="#custom-stack" class="hover:text-ink">Custom Stack</a>
+        <a href="#the-weld" class="hover:text-ink transition">How it works</a>
+        <a href="#desktop-mockup" class="hover:text-ink transition">Live example</a>
+        <a href="#integrations" class="hover:text-ink transition">Integrations</a>
       </div>
     </div>
   </footer>
-
   <!-- =========================================================
        60FPS VANILLA JAVASCRIPT ENGINE
   ========================================================== -->
@@ -1001,11 +1047,11 @@
           weldStatusDot.className = 'h-2.5 w-2.5 rounded-full bg-amber-500';
           stageIdx = 1;
         } else if (p < 0.85) {
-          weldStatusText.textContent = 'Staged for Human Signoff';
+          weldStatusText.textContent = 'Waiting for approval';
           weldStatusDot.className = 'h-2.5 w-2.5 rounded-full bg-cobalt';
           stageIdx = 2;
         } else {
-          weldStatusText.textContent = 'Welded & Ready';
+          weldStatusText.textContent = 'Approved and ready';
           weldStatusDot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-500';
           stageIdx = 3;
         }
@@ -1073,21 +1119,13 @@
 
       let demoMode = 'after';
       let demoWf = 'po';
-      let autoPlay = !prefersReducedMotion;
-      let demoInView = true;
       let signedOff = { po: false, quotes: false, inbox: false };
-      let ruleNote = 'Click any rule badge below to inspect the exact check.';
-      let demoStep = 0; // 0..100 for video scrubber
+      let ruleNote = 'Click a rule to see what it checked.';
 
       const btnBefore = document.getElementById('btn-mode-before');
       const btnAfter = document.getElementById('btn-mode-after');
-      const btnAutoplay = document.getElementById('btn-autoplay');
-      const autoplayLabel = document.getElementById('autoplay-label');
-      const autoplayDot = document.getElementById('autoplay-dot');
-      const btnReplay = document.getElementById('btn-replay');
       const chromeUrl = document.getElementById('chrome-url');
       const chromeBadge = document.getElementById('chrome-badge');
-      const scrubber = document.getElementById('demo-scrubber');
       const viewport = document.getElementById('desktop-viewport');
       const wfTabs = document.querySelectorAll('.wf-tab');
 
@@ -1096,8 +1134,8 @@
         chromeUrl.textContent = demoMode === 'after' ? d.url : 'multiple-tabs.local / manual-rekeying';
 
         if (demoMode === 'before') {
-          btnBefore.className = 'rounded-lg bg-ink px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition';
-          btnAfter.className = 'rounded-lg px-3.5 py-1.5 text-xs font-semibold text-muted hover:text-ink transition';
+          btnBefore.className = 'rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white shadow-sm transition';
+          btnAfter.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-muted hover:text-ink transition';
           chromeBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-red-50 border border-red-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-red-700';
           chromeBadge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>manual_mode';
 
@@ -1105,28 +1143,28 @@
             <div class="grid gap-4 md:grid-cols-2">
               <div class="rounded-xl border border-red-200 bg-white p-4">
                 <div class="mb-2 flex items-center justify-between border-b border-line pb-2 font-mono text-xs font-semibold text-ink">
-                  <span>Manual Typing Simulation</span>
-                  <span class="text-red-600">SLOW</span>
+                  <span>Manual copy-paste</span>
+                  <span class="text-red-600">Manual</span>
                 </div>
                 <p class="font-mono text-xs leading-relaxed text-red-800 typing-caret">${d.beforeText}</p>
               </div>
               <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-2 font-mono text-xs text-amber-900">
-                <p class="font-bold">Common Failure Points:</p>
-                <p>! Copy-paste typos across 4 open browser tabs</p>
-                <p>! Missing freight weights or outdated price sheets</p>
-                <p>! No audit trail or human signoff gate</p>
+                <p class="font-bold">What goes wrong:</p>
+                <p>! Copy-paste mistakes</p>
+                <p>! Missing details and outdated info</p>
+                <p>! No clear record of what happened</p>
               </div>
             </div>`;
         } else {
-          btnAfter.className = 'rounded-lg bg-cobalt px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition';
-          btnBefore.className = 'rounded-lg px-3.5 py-1.5 text-xs font-semibold text-muted hover:text-ink transition';
+          btnAfter.className = 'rounded-lg bg-cobalt px-4 py-2 text-xs font-semibold text-white shadow-sm transition';
+          btnBefore.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-muted hover:text-ink transition';
           const isSigned = signedOff[demoWf];
           chromeBadge.className = isSigned
             ? 'inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700'
             : 'inline-flex items-center gap-1.5 rounded-full bg-cobaltSoft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cobalt';
           chromeBadge.innerHTML = isSigned
-            ? '<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>signed_off'
-            : '<span class="h-1.5 w-1.5 rounded-full bg-cobalt live-dot"></span>draft_staging';
+            ? '<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Approved'
+            : '<span class="h-1.5 w-1.5 rounded-full bg-cobalt live-dot"></span>Waiting for approval';
 
           const fieldsHtml = d.fields.map((f, i) => `
             <div class="group flex flex-wrap items-center justify-between gap-2 border-b border-line py-2 last:border-0" title="${f.src}">
@@ -1145,8 +1183,8 @@
             <div class="grid gap-5 lg:grid-cols-12">
               <div class="lg:col-span-7 rounded-xl border border-line bg-white p-4 sm:p-5">
                 <div class="mb-2 flex items-center justify-between border-b border-line pb-2.5">
-                  <span class="text-sm font-bold text-ink">Extracted &amp; Verified Record</span>
-                  <span class="font-mono text-[10px] text-muted">Hover fields for source</span>
+                  <span class="text-sm font-bold text-ink">Pulled in and checked</span>
+                  <span class="font-mono text-[10px] text-muted">Hover a field to see where it came from</span>
                 </div>
                 <div>${fieldsHtml}</div>
                 <div class="mt-4 flex flex-wrap gap-2">${rulesHtml}</div>
@@ -1154,7 +1192,7 @@
               </div>
               <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-line bg-white p-4 sm:p-5">
                 <div>
-                  <p class="font-mono text-[10px] uppercase tracking-wider text-muted">Staged Action / Draft Reply</p>
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-muted">Ready to send (after approval)</p>
                   <div class="mt-2 rounded-lg border border-line bg-paper p-3 text-xs leading-relaxed text-ink">${d.draft}</div>
                 </div>
                 <div class="mt-5">
@@ -1194,35 +1232,14 @@
         }
       }
 
-      btnBefore.addEventListener('click', () => { demoMode = 'before'; autoPlay = false; syncAutoplayUi(); renderMockup(); });
+      btnBefore.addEventListener('click', () => { demoMode = 'before'; renderMockup(); });
       btnAfter.addEventListener('click', () => { demoMode = 'after'; renderMockup(); });
-
-      function syncAutoplayUi() {
-        autoplayLabel.textContent = autoPlay ? 'Auto-Play: ON' : 'Auto-Play: OFF';
-        autoplayDot.className = autoPlay ? 'h-2 w-2 rounded-full bg-cobalt live-dot' : 'h-2 w-2 rounded-full bg-zinc-400';
-        btnAutoplay.setAttribute('aria-pressed', String(autoPlay));
-      }
-
-      btnAutoplay.addEventListener('click', () => {
-        autoPlay = !autoPlay;
-        syncAutoplayUi();
-      });
-
-      btnReplay.addEventListener('click', () => {
-        demoStep = 0;
-        signedOff[demoWf] = false;
-        demoMode = 'before';
-        autoPlay = !prefersReducedMotion;
-        syncAutoplayUi();
-        renderMockup();
-      });
 
       wfTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           demoWf = tab.dataset.wf;
-          demoStep = 0;
           signedOff[demoWf] = false;
-          ruleNote = 'Click any rule badge below to inspect the exact check.';
+          ruleNote = 'Click a rule to see what it checked.';
           wfTabs.forEach((t) => {
             const active = t === tab;
             t.setAttribute('aria-selected', String(active));
@@ -1234,32 +1251,6 @@
         });
       });
 
-      // Gentle auto-play video loop ticker (pauses offscreen / for reduced motion)
-      const demoSection = document.getElementById('desktop-mockup');
-      if ('IntersectionObserver' in window && demoSection) {
-        const demoObserver = new IntersectionObserver((entries) => {
-          demoInView = entries.some((e) => e.isIntersecting);
-        }, { threshold: 0.15 });
-        demoObserver.observe(demoSection);
-      }
-      setInterval(() => {
-        if (!autoPlay || !demoInView || prefersReducedMotion) return;
-        demoStep = (demoStep + 2) % 102;
-        scrubber.style.transform = 'scaleX(' + (demoStep / 100) + ')';
-        if (demoStep === 2) {
-          demoMode = 'before';
-          signedOff[demoWf] = false;
-          renderMockup();
-        } else if (demoStep === 34) {
-          demoMode = 'after';
-          renderMockup();
-        } else if (demoStep === 78) {
-          signedOff[demoWf] = true;
-          renderMockup();
-        }
-      }, 220);
-
-      syncAutoplayUi();
       renderMockup();
 
       /* ---------------------------------------------------------
@@ -1274,8 +1265,8 @@
       }
 
       const scrollLead = document.getElementById('scroll-lead');
-      wrapWords(scrollLead, ['weld', 'deterministic', 'human', 'signs']);
-      document.querySelectorAll('.hl-paragraph').forEach((p) => wrapWords(p, ['weld', 'deterministic', 'audit', 'staging', 'sign']));
+      wrapWords(scrollLead, ['handles', 'busywork', 'keep', 'final', 'say']);
+      document.querySelectorAll('.hl-paragraph').forEach((p) => wrapWords(p, ['weld', 'flags', 'details', 'approval', 'control', 'signoff']));
 
       const leadWords = scrollLead.querySelectorAll('.hl-word');
       const stepCards = document.querySelectorAll('.step-card');
@@ -1326,131 +1317,18 @@
       });
 
       /* ---------------------------------------------------------
-         5. INTERACTIVE INTEGRATIONS ECOSYSTEM
+         5. SMALL LIFE TOUCHES (REVEAL ON SCROLL)
       --------------------------------------------------------- */
-      const integrations = [
-        { code: 'G/O', name: 'Gmail / Outlook', desc: 'Reads inbound POs, quote requests, and urgent threads automatically.' },
-        { code: 'SLK', name: 'Slack', desc: 'Sends instant signoff alerts and escalates urgent delays to the right channel.' },
-        { code: 'NS', name: 'NetSuite', desc: 'Stages verified sales orders, SKUs, and customer records cleanly.' },
-        { code: 'SAP', name: 'SAP', desc: 'Validates PO numbers, quantities, and ship dates before ERP entry.' },
-        { code: 'QB', name: 'QuickBooks', desc: 'Matches invoices, line items, and billing holds without re-typing.' },
-        { code: 'SF', name: 'Salesforce', desc: 'Logs quote follow-ups, deal stages, and order confirmations automatically.' },
-        { code: 'HS', name: 'HubSpot', desc: 'Keeps contact threads and quote reminders synced in one place.' },
-        { code: 'XLS', name: 'Excel / Sheets', desc: 'Appends structured, rule-checked rows with zero manual copy-paste.' },
-        { code: 'SHP', name: 'Shopify', desc: 'Routes custom wholesale orders and exception alerts into staging.' },
-        { code: 'STR', name: 'Stripe', desc: 'Reconciles payment statuses and invoice discrepancies early.' },
-        { code: 'ZD', name: 'Zendesk', desc: 'Triages urgent customer tickets and attaches order context automatically.' },
-        { code: 'MST', name: 'Microsoft Teams', desc: 'Pushes human signoff checkpoints straight into your ops team channels.' }
-      ];
-
-      const intGrid = document.getElementById('integrations-grid');
-      const intPrevBadge = document.getElementById('int-prev-badge');
-      const intPrevName = document.getElementById('int-prev-name');
-      const intPrevDesc = document.getElementById('int-prev-desc');
-
-      intGrid.innerHTML = integrations.map((item, idx) => `
-        <button type="button" data-idx="${idx}" class="int-btn flex items-center gap-2.5 rounded-xl border ${idx === 0 ? 'border-cobalt bg-cobaltSoft/60' : 'border-line bg-white'} p-3 text-left transition hover:border-cobalt">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${idx === 0 ? 'bg-cobalt text-white' : 'bg-stonePaper text-ink'} font-mono text-[11px] font-bold transition">${item.code}</span>
-          <span class="text-xs font-semibold text-ink truncate">${item.name}</span>
-        </button>`).join('');
-
-      function selectIntegration(idx) {
-        const item = integrations[idx];
-        intPrevBadge.textContent = item.code;
-        intPrevName.textContent = item.name;
-        intPrevDesc.textContent = item.desc;
-        intGrid.querySelectorAll('.int-btn').forEach((b, i) => {
-          const active = i === idx;
-          b.className = `int-btn flex items-center gap-2.5 rounded-xl border ${active ? 'border-cobalt bg-cobaltSoft/60' : 'border-line bg-white'} p-3 text-left transition hover:border-cobalt`;
-          b.querySelector('span').className = `flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? 'bg-cobalt text-white' : 'bg-stonePaper text-ink'} font-mono text-[11px] font-bold transition`;
-        });
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
       }
 
-      intGrid.querySelectorAll('.int-btn').forEach((btn) => {
-        const idx = Number(btn.dataset.idx);
-        btn.addEventListener('click', () => selectIntegration(idx));
-        btn.addEventListener('mouseenter', () => selectIntegration(idx));
-      });
-
-      /* ---------------------------------------------------------
-         6. CUSTOM STACK CONFIGURATOR
-      --------------------------------------------------------- */
-      const cfgApps = document.querySelectorAll('.cfg-app');
-      const cfgWfs = document.querySelectorAll('.cfg-wf');
-      const bpVisualApps = document.getElementById('bp-visual-apps');
-      const bpVisualWfs = document.getElementById('bp-visual-wfs');
-      const bpSummary = document.getElementById('bp-summary');
-
-      function updateBlueprint() {
-        const apps = [...cfgApps].filter((b) => b.classList.contains('active')).map((b) => b.dataset.app);
-        const wfs = [...cfgWfs].filter((b) => b.classList.contains('active')).map((b) => b.dataset.wf);
-        bpVisualApps.innerHTML = apps.length
-          ? apps.map((a) => `<span class="rounded bg-white/10 px-2 py-1 font-mono text-[11px] text-white">${a}</span>`).join('')
-          : '<span class="font-mono text-[11px] text-zinc-400">Pick an app</span>';
-        bpVisualWfs.innerHTML = wfs.length
-          ? wfs.map((w) => `<span class="rounded bg-cobalt/80 px-2 py-1 font-mono text-[11px] text-white">${w}</span>`).join('')
-          : '<span class="font-mono text-[11px] text-zinc-400">Pick a workflow</span>';
-        bpSummary.textContent = `${apps.length} app${apps.length === 1 ? '' : 's'} / ${wfs.length} workflow${wfs.length === 1 ? '' : 's'}`;
-      }
-
-      cfgApps.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          btn.classList.toggle('active');
-          const on = btn.classList.contains('active');
-          btn.className = on
-            ? 'cfg-app active rounded-lg border border-cobalt bg-cobaltSoft px-3.5 py-2 text-sm font-medium text-cobalt transition'
-            : 'cfg-app rounded-lg border border-lineStrong bg-paper px-3.5 py-2 text-sm font-medium text-ink transition hover:border-ink';
-          updateBlueprint();
-        });
-      });
-
-      cfgWfs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          btn.classList.toggle('active');
-          const on = btn.classList.contains('active');
-          btn.className = on
-            ? 'cfg-wf active rounded-lg border border-ink bg-ink px-3.5 py-2 text-sm font-medium text-white transition'
-            : 'cfg-wf rounded-lg border border-lineStrong bg-paper px-3.5 py-2 text-sm font-medium text-ink transition hover:border-ink';
-          updateBlueprint();
-        });
-      });
-      updateBlueprint();
-
-      /* ---------------------------------------------------------
-         7. ONE-CLICK COPY EMAIL
-      --------------------------------------------------------- */
-      const copyBtn = document.getElementById('copy-email-btn');
-      const copyToast = document.getElementById('copy-toast');
-      function showCopyToast(msg) {
-        copyToast.textContent = msg;
-        copyToast.classList.remove('opacity-0', 'translate-y-1');
-        copyToast.classList.add('opacity-100', 'translate-y-0');
-        setTimeout(() => {
-          copyToast.classList.add('opacity-0', 'translate-y-1');
-          copyToast.classList.remove('opacity-100', 'translate-y-0');
-        }, 2200);
-      }
-      copyBtn.addEventListener('click', async () => {
-        const email = 'alwayspromptable@gmail.com';
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(email);
-          } else {
-            const temp = document.createElement('textarea');
-            temp.value = email;
-            temp.style.position = 'fixed';
-            temp.style.opacity = '0';
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-          }
-          showCopyToast('Copied: ' + email);
-        } catch (err) {
-          console.error(err);
-          showCopyToast('Copy failed - email: ' + email);
-        }
-      });
     })();
   </script>
 </body>
