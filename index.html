@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Weld - Custom software that welds the apps you already use</title>
-  <meta name="description" content="Weld builds custom workflow integration software that plugs into your existing Email, ERP, CRM, Slack, Spreadsheets, and Billing to eliminate manual data entry with human-in-the-loop signoff." />
+  <meta name="description" content="Weld builds custom software that connects the tools your business already uses, handles repetitive work, and keeps a real person in control before anything important goes out." />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -171,12 +171,187 @@
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
+    /* Glass helpers */
+    .glass-panel {
+      background: rgba(255,255,255,0.52);
+      backdrop-filter: blur(24px) saturate(120%);
+      -webkit-backdrop-filter: blur(24px) saturate(120%);
+    }
+
+    /* How-it-works step list */
+    .weld-step {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      transition: background-color .3s ease, border-color .3s ease, transform .3s ease, opacity .3s ease;
+      opacity: 0.55;
+    }
+    .weld-step.is-active {
+      background: rgba(255,255,255,0.62);
+      border-color: rgba(255,255,255,0.8);
+      box-shadow: 0 10px 30px -24px rgba(24,24,27,0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 1;
+      transform: translateX(2px);
+    }
+    .step-num {
+      display: inline-flex; align-items:center; justify-content:center;
+      width: 28px; height: 28px; border-radius: 999px;
+      background: #F1EFEA; color: #71717A; font-size: 12px; font-weight: 700;
+      flex-shrink: 0; transition: all .3s ease;
+      border: 1px solid #E4E4E7;
+    }
+    .weld-step.is-active .step-num { background:#1D4ED8; color:#fff; border-color:#1D4ED8; box-shadow: 0 8px 18px -10px rgba(29,78,216,0.8); }
+    .step-title { font-size: 15px; font-weight: 700; color: #18181B; }
+    .step-copy { margin-top: 4px; font-size: 14px; line-height: 1.65; color: #71717A; }
+
+    .weld-out { opacity: 0.72; transform: translateY(6px); }
+    .weld-out.is-ready { opacity: 1; transform: translateY(0); border-color: rgba(147,197,253,0.9); background: rgba(255,255,255,0.82); }
+    .weld-out.is-done { opacity: 1; transform: translateY(0); border-color: rgba(52,211,153,0.45); background: rgba(255,255,255,0.86); }
+    .weld-line { filter: drop-shadow(0 0 6px rgba(29,78,216,0.45)); }
+
+    /* Alven-style work section */
+    .work-menu { display:flex; flex-direction:column; padding-left: 18px; }
+    .work-item {
+      display:flex; align-items:center; gap:16px; width:100%;
+      padding: 18px 0; border:0; border-bottom:1px solid #E4E4E7;
+      background:transparent; color:#A1A1AA; text-align:left; cursor:pointer;
+      transition: color .25s ease, opacity .25s ease;
+    }
+    .work-item:hover { color:#52525B; }
+    .work-item.is-active { color:#18181B; }
+    .work-item { position: relative; }
+    .work-item::before { content:''; position:absolute; left:-18px; top:24%; bottom:24%; width:3px; border-radius:999px; background:transparent; transition: background-color .25s ease, transform .25s ease; transform: scaleY(0.4); }
+    .work-item.is-active::before { background:#1D4ED8; transform: scaleY(1); }
+    .work-item { position: relative; }
+    .work-item::before { content:''; position:absolute; left:-18px; top:24%; bottom:24%; width:3px; border-radius:999px; background:transparent; transition: background-color .25s ease, transform .25s ease; transform: scaleY(0.4); }
+    .work-item.is-active::before { background:#1D4ED8; transform: scaleY(1); }
+    .work-icon {
+      width: 28px; height: 28px; display:inline-flex; align-items:center; justify-content:center;
+      flex-shrink:0; color:currentColor; transition: transform .25s ease, color .25s ease;
+    }
+    .work-item.is-active .work-icon { color:#1D4ED8; transform: scale(1.04); }
+    .work-icon svg { width: 24px; height: 24px; }
+    .work-label { font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 500; }
+    @media (max-width: 1100px){ .work-label{ font-size: 21px; } }
+
+    .work-stage { min-height: 620px; }
+    .work-panel {
+      position:absolute; inset: 0; padding: 24px;
+      opacity: 0; transform: translateY(18px) scale(0.985);
+      transition: opacity .45s ease, transform .55s cubic-bezier(0.22,1,0.36,1);
+      pointer-events:none;
+      will-change: opacity, transform;
+    }
+    .work-panel.is-active { opacity:1; transform: translateY(0) scale(1); pointer-events:auto; }
+    .work-card { transition: transform .35s ease, box-shadow .35s ease; }
+    .work-panel.is-active .work-card { animation: cardIn .65s cubic-bezier(0.22,1,0.36,1) both; }
+    .work-panel.is-active .work-card:nth-child(2) { animation-delay: .08s; }
+    .work-panel.is-active .work-card:nth-child(3) { animation-delay: .16s; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .app-icon {
+      width: 40px; height: 40px; border-radius: 12px; background:#F1EFEA; border:1px solid #E4E4E7;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .app-icon img { width: 22px; height: 22px; border-radius: 5px; display:block; }
+    .app-icon-sm { width: 32px; height: 32px; border-radius: 10px; }
+    .app-icon-sm img { width: 18px; height: 18px; }
+    .status-chip {
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 6px 10px; border-radius: 999px; background: #EFF6FF; color:#1D4ED8;
+      font-size: 11px; font-weight: 600; white-space:nowrap; border:1px solid rgba(29,78,216,0.12);
+    }
+    .status-chip-warm { background:#FFFBEB; color:#B45309; border-color:rgba(180,83,9,0.12); }
+    .status-chip-muted { background:#F4F4F5; color:#71717A; border-color:#E4E4E7; }
+    .mini-row { display:flex; align-items:center; gap:10px; font-size:13px; color:#3F3F46; padding:8px 0; border-bottom:1px dashed #EAEAEA; }
+    .mini-row:last-child { border-bottom:0; padding-bottom:0; }
+    .mini-dot { width:7px; height:7px; border-radius:999px; background:#1D4ED8; box-shadow:0 0 0 4px rgba(29,78,216,0.08); flex-shrink:0; }
+    .mini-check { width:18px; height:18px; border-radius:999px; background:#ECFDF5; color:#059669; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; }
+    .calendar-row { display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid #EFEFEF; }
+    .calendar-row:last-child{ border-bottom:0; }
+    .calendar-time { width:84px; font-size:12px; color:#71717A; font-weight:500; flex-shrink:0; }
+    .calendar-event { font-size:14px; color:#18181B; font-weight:500; padding:8px 12px; background:#F8FAFF; border:1px solid #DBEAFE; border-radius:10px; flex:1; }
+    .calendar-row.is-soft .calendar-event { background:#FAFAFA; border-color:#EAEAEA; color:#52525B; }
+    .doc-line { display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:13px; }
+    .doc-label { color:#71717A; }
+    .doc-value { color:#18181B; font-weight:600; text-align:right; }
+    .update-row { display:flex; align-items:center; gap:10px; font-size:13px; color:#3F3F46; padding:10px 0; border-bottom:1px solid #EFEFEF; }
+    .update-row:last-child{ border-bottom:0; }
+    .update-dot { width:8px; height:8px; border-radius:999px; background:#10B981; flex-shrink:0; box-shadow:0 0 0 4px rgba(16,185,129,0.10); }
+    .update-row.is-pending .update-dot { background:#F59E0B; box-shadow:0 0 0 4px rgba(245,158,11,0.10); }
+    .update-time { margin-left:auto; color:#A1A1AA; font-size:12px; }
+    .avatar { width:30px; height:30px; border-radius:999px; background:#1D4ED8; color:white; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; border:2px solid white; }
+    .avatar-2 { background:#0F766E; }
+    .avatar-3 { background:#71717A; }
+    .sheet { border:1px solid #EAEAEA; border-radius:14px; overflow:hidden; background:rgba(255,255,255,0.7); }
+    .sheet-row { display:grid; grid-template-columns: 1.1fr 1fr 0.8fr; gap:12px; padding:12px 14px; font-size:13px; color:#3F3F46; border-bottom:1px solid #EFEFEF; align-items:center; }
+    .sheet-row:last-child{ border-bottom:0; }
+    .sheet-head { background:#FAFAF9; color:#71717A; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; }
+    .sheet-pill { display:inline-flex; justify-self:start; padding:4px 9px; border-radius:999px; background:#EFF6FF; color:#1D4ED8; font-size:11px; font-weight:600; }
+    .sheet-pill-muted { background:#F4F4F5; color:#71717A; }
+    .app-row { display:flex; align-items:center; gap:10px; }
+    .approve-btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 18px; border-radius:12px; background:#1D4ED8; color:white; font-size:13px; font-weight:700; box-shadow:0 10px 24px -14px rgba(29,78,216,0.9); }
+    .approve-btn-ghost { background:#F4F4F5; color:#3F3F46; box-shadow:none; border:1px solid #E4E4E7; }
+
+    .work-mobile-card { display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:18px; border:1px solid rgba(255,255,255,0.8); background:rgba(255,255,255,0.58); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow:0 10px 30px -24px rgba(24,24,27,0.3); font-size:16px; font-weight:600; color:#18181B; }
+    .work-mobile-icon { width:38px; height:38px; border-radius:12px; background:#EFF6FF; color:#1D4ED8; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .work-mobile-icon svg { width:20px; height:20px; }
+
+    /* Stacked "built for real work" cards */
+    .stack-wrap { position: relative; }
+    .stack-card {
+      position: sticky;
+      top: 88px;
+      transform-origin: top center;
+      will-change: transform, opacity, filter;
+      transition: box-shadow .25s ease;
+    }
+    .stack-card-inner {
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.58);
+      backdrop-filter: blur(22px) saturate(120%);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      box-shadow: 0 24px 70px -36px rgba(24,24,27,0.35);
+      padding: 28px;
+      min-height: 280px;
+      will-change: transform, opacity, filter;
+      transform-origin: top center;
+      transition: transform .25s ease, opacity .25s ease, filter .25s ease, box-shadow .25s ease;
+    }
+    @media (min-width: 640px){ .stack-card-inner{ padding: 36px; min-height: 300px; } }
+    .stack-num { font-size: 13px; font-weight: 700; color: #1D4ED8; letter-spacing: 0.02em; }
+    .stack-title { margin-top: 14px; font-size: clamp(28px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; color:#18181B; max-width: 720px; }
+    .stack-copy { margin-top: 16px; font-size: 17px; line-height: 1.75; color:#71717A; max-width: 680px; }
+    .stack-visual {
+      margin-top: 28px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+    .stack-pill {
+      display:inline-flex; align-items:center; gap:10px; padding: 10px 14px; border-radius: 14px;
+      background: rgba(250,249,246,0.9); border:1px solid rgba(228,228,231,0.9); color:#3F3F46; font-size:13px; font-weight:500;
+    }
+    .stack-pill img { width:18px; height:18px; border-radius:4px; }
+    .stack-pill .dot { width:8px; height:8px; border-radius:999px; background:#10B981; box-shadow:0 0 0 4px rgba(16,185,129,0.1); }
+
+    @media (max-width: 1023px){
+      .work-stage { min-height: 520px; }
+      .work-panel .work-card { position: relative !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; width:100% !important; transform:none !important; margin-bottom:14px; }
+      .work-panel { padding:20px; overflow:auto; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .live-dot, .typing-caret::after, .logo-track, .float-card { animation: none !important; }
-      .hl-word, .step-card, .reveal, .logo-pill { transition: none !important; }
+      .hl-word, .step-card, .reveal, .logo-pill, .work-panel, .work-card, .work-item, .stack-card-inner, .weld-step, .weld-out { transition: none !important; animation: none !important; }
       #weld-left-card, #weld-right-stack, #weld-scroll-bar { transition: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
+      .work-panel { opacity: 0; transform: none !important; }
+      .work-panel.is-active { opacity: 1; }
+      .stack-card-inner { transform: none !important; opacity: 1 !important; filter: none !important; }
     }
   </style>
 </head>
@@ -185,7 +360,7 @@
   <!-- =========================================================
        1. STICKY MINIMAL NAVIGATION BAR
   ========================================================== -->
-  <header class="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
+  <header class="sticky top-0 z-50 border-b border-white/50 bg-paper/72 backdrop-blur-xl">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
         <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-paper shadow-sm transition duration-200 group-hover:bg-cobalt">
@@ -199,7 +374,7 @@
 
       <nav class="hidden items-center gap-7 text-sm font-medium text-muted md:flex" aria-label="Primary navigation">
         <a href="#the-weld" class="transition hover:text-ink">How it works</a>
-        <a href="#desktop-mockup" class="transition hover:text-ink">Live example</a>
+        <a href="#work" class="transition hover:text-ink">What it handles</a>
         <a href="#integrations" class="transition hover:text-ink">Integrations</a>
       </nav>
 
@@ -232,7 +407,7 @@
 
         <!-- Foreground Hero Copy -->
         <div class="relative z-10 mx-auto max-w-6xl w-full px-4 py-16 sm:px-6 lg:py-20 pointer-events-none">
-          <div class="max-w-2xl rounded-2xl border border-line bg-paper/90 p-6 shadow-[0_20px_50px_-24px_rgba(24,24,27,0.18)] backdrop-blur-md sm:p-9 pointer-events-auto float-card">
+          <div class="max-w-2xl rounded-2xl border border-white/60 bg-white/55 p-6 shadow-[0_24px_70px_-28px_rgba(24,24,27,0.28)] backdrop-blur-2xl sm:p-9 pointer-events-auto float-card">
             <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-cobalt/20 bg-cobaltSoft px-3 py-1 text-xs font-semibold text-cobalt">
               <span class="h-2 w-2 rounded-full bg-cobalt live-dot"></span>
               Custom software for real operations
@@ -243,7 +418,7 @@
             </h1>
 
             <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-              Weld connects the tools you already use so orders, quotes, and messages move automatically - with you approving anything important before it goes out.
+              Weld connects the tools you already use so requests, messages, and updates move on their own - with you approving anything important before it goes out.
             </p>
 
             <div class="mt-7 flex flex-wrap items-center gap-3">
@@ -251,7 +426,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 Call (317) 883-9690
               </a>
-              <a href="#the-weld" class="inline-flex items-center gap-2 rounded-lg border border-lineStrong bg-white px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-ink hover:bg-stonePaper">
+              <a href="#the-weld" class="inline-flex items-center gap-2 rounded-lg border border-white/70 bg-white/55 backdrop-blur-md px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-white/80">
                 See how it works
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
               </a>
@@ -263,242 +438,490 @@
             </div>
           </div>
 
-          <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white/85 px-3.5 py-1.5 text-xs text-muted backdrop-blur-sm shadow-sm">
-            <span class="inline-block h-1.5 w-1.5 rounded-full bg-cobalt live-dot"></span>
-            Hover the map - see how your tools connect
-          </p>
+
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         3. SIGNATURE FEATURE: SCROLL-DRIVEN "THE WELD" ANIMATION
+         3. HOW IT WORKS (SCROLL "WELD" STORY)
     ========================================================== -->
-    <section id="the-weld" class="relative bg-stonePaper border-b border-line" style="height: 260vh;">
-      <div class="sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden px-4 sm:px-6">
-        <div class="mx-auto w-full max-w-6xl">
-          <!-- Section Header + Live Status Pill -->
-          <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">How it works</p>
-              <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
-                Watch messy input turn into clean, approved work.
-              </h2>
-            </div>
+    <section id="the-weld" class="relative bg-stonePaper border-b border-line" style="height: 340vh;">
+      <div class="sticky top-0 flex min-h-screen w-full items-center overflow-hidden px-4 py-10 sm:px-6">
+        <div class="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <p class="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/55 px-3 py-1 text-xs font-semibold text-ink/70 backdrop-blur-md shadow-sm">
+              <span class="h-1.5 w-1.5 rounded-full bg-cobalt live-dot"></span>
+              Made for the way your business actually runs
+            </p>
+            <h2 class="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.05]">
+              Every business has work that repeats.
+            </h2>
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              The same emails. The same copy-paste. The same check, update, follow-up. Weld handles it in the background so your team gets that time back.
+            </p>
 
-            <div class="inline-flex items-center gap-2.5 self-start rounded-full border border-lineStrong bg-white px-4 py-1.5 shadow-sm sm:self-auto">
-              <span id="weld-status-dot" class="h-2.5 w-2.5 rounded-full bg-zinc-400 transition-colors"></span>
-              <span id="weld-status-text" class="font-mono text-xs font-semibold text-ink">Drafting</span>
-            </div>
-          </div>
-
-          <!-- Progress Track & Step Labels -->
-          <div class="mb-6">
-            <div class="h-1.5 w-full overflow-hidden rounded-full bg-line">
-              <div id="weld-scroll-bar" class="gpu-layer h-full w-full origin-left bg-cobalt" style="transform: scaleX(0.05);"></div>
-            </div>
-            <div class="mt-2 flex justify-between font-mono text-[10px] sm:text-xs text-muted">
-              <span id="lbl-step-1" class="font-semibold text-ink">01 Drafting</span>
-              <span id="lbl-step-2">02 Checking Rules</span>
-              <span id="lbl-step-3">03 Staged for Signoff</span>
-              <span id="lbl-step-4">04 Welded &amp; Ready</span>
-            </div>
-          </div>
-
-          <!-- Interactive Scroll Stage -->
-          <div class="relative grid items-center gap-4 md:grid-cols-12 md:gap-0 min-h-[340px] sm:min-h-[370px]">
-            <!-- LEFT: Inbound Email / PDF PO Card -->
-            <div id="weld-left-card" class="gpu-layer relative z-10 md:col-span-5 rounded-2xl border border-lineStrong bg-white p-5 shadow-lg">
-              <div class="flex items-center justify-between border-b border-line pb-3">
-                <div class="flex items-center gap-2">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-cobaltSoft text-cobalt font-mono text-xs font-bold">@</span>
+            <div class="mt-8 space-y-3" id="weld-steps">
+              <div class="weld-step" data-step="0">
+                <div class="flex items-start gap-4">
+                  <span class="step-num">1</span>
                   <div>
-                    <p class="text-xs font-bold text-ink">Inbound Email &middot; PDF PO</p>
-                    <p class="font-mono text-[10px] text-muted">from: purchasing@midwest-ind.example</p>
+                    <p class="step-title">It comes in</p>
+                    <p class="step-copy">An email, form, message, or file shows up like it always does.</p>
                   </div>
                 </div>
-                <span class="rounded bg-amber-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-900">URGENT</span>
               </div>
-
-              <div class="mt-3 space-y-2 text-xs">
-                <p class="font-semibold text-ink">Order #4089 - Urgent Pallet Dispatch</p>
-                <p class="text-muted leading-relaxed">
-                  "Need <span class="weld-field rounded px-1 transition-colors" data-stage="2">240x SKU-402</span> shipped to Dock 4 by <span class="weld-field rounded px-1 transition-colors" data-stage="2">Dec 30</span>. Please confirm total weight and sync to our account."
-                </p>
+              <div class="weld-step" data-step="1">
+                <div class="flex items-start gap-4">
+                  <span class="step-num">2</span>
+                  <div>
+                    <p class="step-title">Weld handles it</p>
+                    <p class="step-copy">The details are read, sorted, and put where they belong.</p>
+                  </div>
+                </div>
               </div>
-
-              <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                <span class="rounded border border-line bg-paper px-2 py-1 text-ink">PO_4089.pdf</span>
-                <span class="rounded border border-line bg-paper px-2 py-1 text-muted">240 units</span>
-                <span class="rounded border border-line bg-paper px-2 py-1 text-muted">Net 30</span>
+              <div class="weld-step" data-step="2">
+                <div class="flex items-start gap-4">
+                  <span class="step-num">3</span>
+                  <div>
+                    <p class="step-title">You give the okay</p>
+                    <p class="step-copy">Anything important waits for a real person before it goes out.</p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- CENTER: Animated Cobalt Weld Seam / Beam -->
-            <div class="relative hidden md:flex md:col-span-2 flex-col items-center justify-center h-full">
-              <svg class="w-full h-56 overflow-visible" viewBox="0 0 120 220" preserveAspectRatio="none" aria-hidden="true">
-                <!-- Base dashed paths -->
-                <path d="M 0 110 C 50 110, 70 42, 120 42" fill="none" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="4 4" />
-                <path d="M 0 110 L 120 110" fill="none" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="4 4" />
-                <path d="M 0 110 C 50 110, 70 178, 120 178" fill="none" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="4 4" />
-
-                <!-- Active glowing cobalt weld seams -->
-                <path id="beam-top" class="weld-glow" d="M 0 110 C 50 110, 70 42, 120 42" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-dasharray="180" stroke-dashoffset="180" />
-                <path id="beam-mid" class="weld-glow" d="M 0 110 L 120 110" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120" />
-                <path id="beam-bot" class="weld-glow" d="M 0 110 C 50 110, 70 178, 120 178" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-dasharray="180" stroke-dashoffset="180" />
-              </svg>
-
-              <!-- Center Signoff Checkpoint Badge -->
-              <div id="weld-checkpoint" class="gpu-layer absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[168px] rounded-xl border border-amber-300 bg-white px-3 py-2 text-center shadow-lg opacity-0 scale-90 transition-all duration-300">
-                <p class="font-mono text-[10px] font-bold text-amber-800">Human Signoff Check</p>
-                <p id="weld-checkpoint-text" class="mt-0.5 text-[10px] text-ink">1 warning flagged - Date check</p>
+            <div class="mt-8 flex items-center gap-3 text-sm text-muted">
+              <div class="h-1.5 w-28 overflow-hidden rounded-full bg-line/80">
+                <div id="weld-scroll-bar" class="h-full w-full origin-left bg-cobalt" style="transform: scaleX(0.08);"></div>
               </div>
-            </div>
-
-            <!-- RIGHT: ERP / CRM / Slack Destination Cards -->
-            <div id="weld-right-stack" class="gpu-layer relative z-10 md:col-span-5 space-y-3">
-              <!-- ERP -->
-              <div id="dest-erp" class="rounded-xl border border-lineStrong bg-white p-4 shadow-sm transition-colors duration-300">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs font-bold text-ink">ERP &middot; NetSuite / SAP</span>
-                  <span id="dest-erp-badge" class="rounded bg-stonePaper px-2 py-0.5 font-mono text-[10px] text-muted">waiting</span>
-                </div>
-                <p class="mt-1 font-mono text-[11px] text-muted">Order #4089 &rarr; 240x SKU-402 &middot; Dock 4</p>
-              </div>
-
-              <!-- CRM -->
-              <div id="dest-crm" class="rounded-xl border border-lineStrong bg-white p-4 shadow-sm transition-colors duration-300">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs font-bold text-ink">CRM &middot; Salesforce / HubSpot</span>
-                  <span id="dest-crm-badge" class="rounded bg-stonePaper px-2 py-0.5 font-mono text-[10px] text-muted">waiting</span>
-                </div>
-                <p class="mt-1 font-mono text-[11px] text-muted">Account activity logged &middot; Follow-up queued</p>
-              </div>
-
-              <!-- Slack -->
-              <div id="dest-slack" class="rounded-xl border border-lineStrong bg-white p-4 shadow-sm transition-colors duration-300">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs font-bold text-ink">Slack &middot; #ops-staging</span>
-                  <span id="dest-slack-badge" class="rounded bg-stonePaper px-2 py-0.5 font-mono text-[10px] text-muted">waiting</span>
-                </div>
-                <p class="mt-1 font-mono text-[11px] text-muted">Alert sent: "PO #4089 staged for human review"</p>
-              </div>
+              <span id="weld-status-text">Watching the work come in</span>
             </div>
           </div>
 
+          <div class="lg:col-span-7">
+            <div class="relative mx-auto max-w-[760px]">
+              <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-white/60 via-cobalt/5 to-transparent blur-2xl"></div>
+              <div class="glass-panel relative overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/52 shadow-[0_30px_90px_-35px_rgba(24,24,27,0.35)] backdrop-blur-2xl">
+                <div class="flex items-center justify-between border-b border-white/60 bg-white/40 px-5 py-4">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#F87171]/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#FBBF24]/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#34D399]/80"></span>
+                  </div>
+                  <div class="flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-3 py-1 text-[11px] font-medium text-ink/70">
+                    <span id="weld-status-dot" class="h-2 w-2 rounded-full bg-zinc-400 transition-colors"></span>
+                    <span id="weld-pill">Working</span>
+                  </div>
+                </div>
 
+                <div class="relative p-4 sm:p-6 min-h-[430px]">
+                  <div class="grid gap-4 md:grid-cols-[1.05fr_0.95fr] md:gap-5 items-start">
+                    <!-- INPUT CARD -->
+                    <div id="weld-left-card" class="weld-float rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_18px_45px_-24px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center justify-between gap-3 border-b border-line/70 pb-3">
+                        <div class="flex items-center gap-3">
+                          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-stonePaper border border-line/70">
+                            <img src="https://www.google.com/s2/favicons?domain=gmail.com&sz=128" alt="Gmail" class="h-5 w-5 rounded" />
+                          </span>
+                          <div>
+                            <p class="text-sm font-semibold text-ink">New request</p>
+                            <p class="text-[11px] text-muted">from a customer</p>
+                          </div>
+                        </div>
+                        <span class="rounded-full bg-amber-100/90 px-2.5 py-1 text-[10px] font-semibold text-amber-900">New</span>
+                      </div>
+
+                      <div class="mt-4 space-y-3">
+                        <p class="text-sm font-semibold text-ink">"Can we move this up?"</p>
+                        <p class="text-sm leading-relaxed text-muted">
+                          Hi - can you confirm <span class="weld-field rounded-md px-1.5 py-0.5 transition-colors" data-stage="2">the details</span> and send the update by <span class="weld-field rounded-md px-1.5 py-0.5 transition-colors" data-stage="2">Thursday</span>? Please make sure the <span class="weld-field rounded-md px-1.5 py-0.5 transition-colors" data-stage="2">account</span> is up to date.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          <span class="inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-white/80 px-2.5 py-1 text-[11px] text-muted"><span class="h-1.5 w-1.5 rounded-full bg-zinc-300"></span>Attachment</span>
+                          <span class="inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-white/80 px-2.5 py-1 text-[11px] text-muted"><span class="h-1.5 w-1.5 rounded-full bg-zinc-300"></span>Details to confirm</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- OUTPUT STACK -->
+                    <div id="weld-right-stack" class="space-y-3 md:pt-6">
+                      <div id="dest-erp" class="weld-out rounded-2xl border border-white/80 bg-white/68 p-4 shadow-[0_12px_30px_-20px_rgba(24,24,27,0.35)] backdrop-blur-xl transition-all duration-300">
+                        <div class="flex items-center justify-between gap-3">
+                          <div class="flex items-center gap-3">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-stonePaper border border-line/70">
+                              <img src="https://www.google.com/s2/favicons?domain=sheets.google.com&sz=128" alt="Spreadsheet" class="h-5 w-5 rounded" />
+                            </span>
+                            <div>
+                              <p class="text-sm font-semibold text-ink">Your spreadsheet</p>
+                              <p class="text-[11px] text-muted">Row ready to update</p>
+                            </div>
+                          </div>
+                          <span id="dest-erp-badge" class="rounded-full bg-stonePaper px-2.5 py-1 text-[10px] font-medium text-muted">waiting</span>
+                        </div>
+                      </div>
+
+                      <div id="dest-crm" class="weld-out rounded-2xl border border-white/80 bg-white/68 p-4 shadow-[0_12px_30px_-20px_rgba(24,24,27,0.35)] backdrop-blur-xl transition-all duration-300">
+                        <div class="flex items-center justify-between gap-3">
+                          <div class="flex items-center gap-3">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-stonePaper border border-line/70">
+                              <img src="https://www.google.com/s2/favicons?domain=salesforce.com&sz=128" alt="CRM" class="h-5 w-5 rounded" />
+                            </span>
+                            <div>
+                              <p class="text-sm font-semibold text-ink">Your CRM</p>
+                              <p class="text-[11px] text-muted">Contact and notes updated</p>
+                            </div>
+                          </div>
+                          <span id="dest-crm-badge" class="rounded-full bg-stonePaper px-2.5 py-1 text-[10px] font-medium text-muted">waiting</span>
+                        </div>
+                      </div>
+
+                      <div id="dest-slack" class="weld-out rounded-2xl border border-white/80 bg-white/68 p-4 shadow-[0_12px_30px_-20px_rgba(24,24,27,0.35)] backdrop-blur-xl transition-all duration-300">
+                        <div class="flex items-center justify-between gap-3">
+                          <div class="flex items-center gap-3">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-stonePaper border border-line/70">
+                              <img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="Slack" class="h-5 w-5 rounded" />
+                            </span>
+                            <div>
+                              <p class="text-sm font-semibold text-ink">Your team</p>
+                              <p class="text-[11px] text-muted">A quick heads-up, ready to send</p>
+                            </div>
+                          </div>
+                          <span id="dest-slack-badge" class="rounded-full bg-stonePaper px-2.5 py-1 text-[10px] font-medium text-muted">waiting</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Approval overlay -->
+                  <div id="weld-checkpoint" class="pointer-events-none absolute left-1/2 top-[52%] w-[min(320px,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/80 bg-white/72 p-4 text-center shadow-[0_20px_55px_-28px_rgba(24,24,27,0.45)] backdrop-blur-2xl opacity-0 scale-95 transition-all duration-300">
+                    <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-cobalt/10 text-cobalt">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <p class="text-sm font-semibold text-ink">Ready for your okay</p>
+                    <p class="mt-1 text-xs leading-relaxed text-muted">Nothing goes out until you approve it.</p>
+                  </div>
+
+                  <!-- Connection lines -->
+                  <svg class="pointer-events-none absolute left-0 top-0 hidden h-full w-full md:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M 48 38 C 58 38, 58 30, 68 30" fill="none" stroke="rgba(29,78,216,0.16)" stroke-width="0.8" />
+                    <path d="M 48 50 C 58 50, 58 54, 68 54" fill="none" stroke="rgba(29,78,216,0.16)" stroke-width="0.8" />
+                    <path d="M 48 62 C 58 62, 58 78, 68 78" fill="none" stroke="rgba(29,78,216,0.16)" stroke-width="0.8" />
+                    <path id="beam-top" class="weld-line" d="M 48 38 C 58 38, 58 30, 68 30" fill="none" stroke="#1D4ED8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30" />
+                    <path id="beam-mid" class="weld-line" d="M 48 50 C 58 50, 58 54, 68 54" fill="none" stroke="#1D4ED8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="24" stroke-dashoffset="24" />
+                    <path id="beam-bot" class="weld-line" d="M 48 62 C 58 62, 58 78, 68 78" fill="none" stroke="#1D4ED8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         4. AUTO-PLAYING ANIMATED DEMO / VIDEO-STYLE DESKTOP MOCKUP
+         4. WHAT WELD DOES (ALVEN-STYLE SCROLL SHOWCASE)
     ========================================================== -->
-    <section id="desktop-mockup" class="border-b border-line bg-paper py-20 sm:py-24 reveal">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div class="max-w-2xl">
-            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">See it in action</p>
-            <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Click around. This is what it feels like.
-            </h2>
-            <p class="mt-3 text-base text-muted">
-              Switch between before and after, open a flagged field, and approve the result yourself.
-            </p>
-          </div>
+    <section id="work" class="relative bg-paper border-b border-line">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 sm:pt-24 lg:pt-28">
+        <div class="max-w-3xl">
+          <h2 class="text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.05]">Weld does the work that eats up your day.</h2>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">The messages, follow-ups, paperwork, and updates that slow a business down - handled automatically, with you in control.</p>
+        </div>
+      </div>
 
-          <div class="inline-flex rounded-xl border border-lineStrong bg-white p-1 shadow-sm self-start" role="group" aria-label="Before or After toggle">
-            <button id="btn-mode-before" type="button" class="rounded-lg px-4 py-2 text-xs font-semibold transition">Before</button>
-            <button id="btn-mode-after" type="button" class="rounded-lg bg-cobalt px-4 py-2 text-xs font-semibold text-white shadow-sm transition">With Weld</button>
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 pb-10">
+        <div class="mt-12 lg:hidden space-y-3">
+          <div class="work-mobile-card"><span class="work-mobile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/><path d="m22 6-10 7L2 6"/></svg></span><span>Emails &amp; messages</span></div>
+          <div class="work-mobile-card"><span class="work-mobile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span><span>Scheduling &amp; follow-ups</span></div>
+          <div class="work-mobile-card"><span class="work-mobile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Quotes, orders &amp; paperwork</span></div>
+          <div class="work-mobile-card"><span class="work-mobile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Customer updates</span></div>
+          <div class="work-mobile-card"><span class="work-mobile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><span>Data entry &amp; records</span></div>
+          <div class="work-mobile-card"><span class="work-mobile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></span><span>Approvals &amp; handoffs</span></div>
+
+          <div class="mt-6 space-y-4">
+            <div class="glass-panel rounded-3xl border border-white/70 bg-white/55 p-5 backdrop-blur-2xl shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)]">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-stonePaper border border-line/70"><img src="https://www.google.com/s2/favicons?domain=gmail.com&sz=128" alt="" class="h-5 w-5 rounded"/></div>
+                <div><p class="text-sm font-semibold text-ink">New message handled</p><p class="text-xs text-muted">Sorted, answered, and ready for your okay</p></div>
+              </div>
+            </div>
+            <div class="glass-panel rounded-3xl border border-white/70 bg-white/55 p-5 backdrop-blur-2xl shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)]">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-stonePaper border border-line/70"><img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="" class="h-5 w-5 rounded"/></div>
+                <div><p class="text-sm font-semibold text-ink">Your team stays in the loop</p><p class="text-xs text-muted">Updates go where your team already works</p></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Workflow Tabs -->
-        <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Workflow tabs">
-          <button type="button" data-wf="po" class="wf-tab rounded-lg border border-ink bg-ink px-4 py-2 text-sm font-medium text-white transition" role="tab" aria-selected="true">Order &amp; PO Intake</button>
-          <button type="button" data-wf="quotes" class="wf-tab rounded-lg border border-lineStrong bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-ink" role="tab" aria-selected="false">Quotes &amp; Follow-ups</button>
-          <button type="button" data-wf="inbox" class="wf-tab rounded-lg border border-lineStrong bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-ink" role="tab" aria-selected="false">Inbox Triage</button>
-        </div>
-
-        <!-- Browser Frame -->
-        <div class="mt-4 overflow-hidden rounded-2xl border border-lineStrong bg-white shadow-[0_24px_60px_-24px_rgba(24,24,27,0.2)]">
-          <!-- Top Chrome -->
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-stonePaper/90 px-4 py-3">
-            <div class="flex items-center gap-2">
-              <span class="h-3 w-3 rounded-full bg-[#F87171]"></span>
-              <span class="h-3 w-3 rounded-full bg-[#FBBF24]"></span>
-              <span class="h-3 w-3 rounded-full bg-[#34D399]"></span>
+        <!-- Desktop: sticky scroll showcase (Alven-style) -->
+        <div class="hidden lg:block mt-10" style="height: 250vh;">
+          <div class="sticky top-24">
+            <div class="grid grid-cols-12 gap-10 items-start">
+          <div class="grid grid-cols-12 gap-10 items-start">
+            <div class="col-span-4">
+              <div class="work-menu" id="work-menu">
+                <button type="button" class="work-item is-active" data-work="0" aria-current="true">
+                  <span class="work-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/><path d="m22 6-10 7L2 6"/></svg></span>
+                  <span class="work-label">Emails &amp; messages</span>
+                </button>
+                <button type="button" class="work-item" data-work="1">
+                  <span class="work-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span>
+                  <span class="work-label">Scheduling &amp; follow-ups</span>
+                </button>
+                <button type="button" class="work-item" data-work="2">
+                  <span class="work-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+                  <span class="work-label">Quotes, orders &amp; paperwork</span>
+                </button>
+                <button type="button" class="work-item" data-work="3">
+                  <span class="work-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                  <span class="work-label">Customer updates</span>
+                </button>
+                <button type="button" class="work-item" data-work="4">
+                  <span class="work-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span>
+                  <span class="work-label">Data entry &amp; records</span>
+                </button>
+                <button type="button" class="work-item" data-work="5">
+                  <span class="work-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></span>
+                  <span class="work-label">Approvals &amp; handoffs</span>
+                </button>
+              </div>
             </div>
 
-            <div class="flex min-w-[200px] flex-1 max-w-md items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-1 font-mono text-xs text-muted">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-cobalt"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span id="chrome-url">app.weld.local/staging/order-po-intake</span>
-            </div>
+            <div class="col-span-8">
+              <div class="work-stage glass-panel relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/45 shadow-[0_30px_90px_-40px_rgba(24,24,27,0.35)] backdrop-blur-2xl">
+                <div class="work-stage-top flex items-center justify-between border-b border-white/60 bg-white/35 px-6 py-4">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#F87171]/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#FBBF24]/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#34D399]/80"></span>
+                  </div>
+                  <div class="flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-3 py-1 text-[11px] font-medium text-ink/70">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 live-dot"></span>
+                    <span id="work-pill">Handled by Weld</span>
+                  </div>
+                </div>
 
-            <div id="chrome-badge" class="inline-flex items-center gap-1.5 rounded-full bg-cobaltSoft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cobalt">
-              <span class="h-1.5 w-1.5 rounded-full bg-cobalt live-dot"></span>
-              Waiting for approval
+                <div class="relative min-h-[560px] p-6">
+                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(29,78,216,0.10),transparent_42%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.9),transparent_45%)]"></div>
+
+                  <!-- Panel 0: Emails & messages -->
+                  <div class="work-panel is-active" data-work-panel="0">
+                    <div class="work-card absolute left-6 top-8 w-[58%] rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                          <span class="app-icon"><img src="https://www.google.com/s2/favicons?domain=gmail.com&sz=128" alt="" /></span>
+                          <div><p class="text-sm font-semibold text-ink">New customer email</p><p class="text-[11px] text-muted">Just came in</p></div>
+                        </div>
+                        <span class="status-chip status-chip-warm">New</span>
+                      </div>
+                      <p class="mt-4 text-sm font-semibold text-ink">"Can I get an update on this?"</p>
+                      <p class="mt-2 text-sm leading-relaxed text-muted">Hey - just checking in. Do you have the latest details and when this will be ready?</p>
+                    </div>
+                    <div class="work-card absolute right-6 top-20 w-[36%] rounded-2xl border border-white/80 bg-white/68 p-4 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Weld pulled out</p>
+                      <div class="mt-3 space-y-2">
+                        <div class="mini-row"><span class="mini-dot"></span><span>Who it's from</span></div>
+                        <div class="mini-row"><span class="mini-dot"></span><span>What they need</span></div>
+                        <div class="mini-row"><span class="mini-dot"></span><span>When they need it</span></div>
+                      </div>
+                    </div>
+                    <div class="work-card absolute bottom-8 left-10 w-[56%] rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center justify-between gap-3 mb-3">
+                        <p class="text-sm font-semibold text-ink">Reply ready</p>
+                        <span class="status-chip">Waiting for your okay</span>
+                      </div>
+                      <div class="rounded-xl bg-stonePaper/80 border border-line/70 p-3 text-sm text-ink/80 leading-relaxed">Hi! Yes - we have everything we need and you'll get an update by Thursday.</div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 1: Scheduling & follow-ups -->
+                  <div class="work-panel" data-work-panel="1">
+                    <div class="work-card absolute left-6 top-10 w-[52%] rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center gap-3">
+                        <span class="app-icon"><img src="https://www.google.com/s2/favicons?domain=calendar.google.com&sz=128" alt="" /></span>
+                        <div><p class="text-sm font-semibold text-ink">Follow-up scheduled</p><p class="text-[11px] text-muted">No one has to remember</p></div>
+                      </div>
+                      <div class="mt-4 space-y-3">
+                        <div class="calendar-row"><span class="calendar-time">Tomorrow</span><span class="calendar-event">Send follow-up</span></div>
+                        <div class="calendar-row is-soft"><span class="calendar-time">Thu 10:00</span><span class="calendar-event">Check in if no reply</span></div>
+                        <div class="calendar-row is-soft"><span class="calendar-time">Fri</span><span class="calendar-event">Close the loop</span></div>
+                      </div>
+                    </div>
+                    <div class="work-card absolute right-6 top-24 w-[38%] rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center gap-3 mb-3">
+                        <span class="app-icon app-icon-sm"><img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="" /></span>
+                        <p class="text-sm font-semibold text-ink">Team reminder</p>
+                      </div>
+                      <p class="text-sm leading-relaxed text-muted">"Follow-up is ready for the Johnson request. Want me to send it?"</p>
+                      <div class="mt-4 flex gap-2"><span class="status-chip">Send</span><span class="status-chip status-chip-muted">Not now</span></div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 2: Quotes/orders/paperwork -->
+                  <div class="work-panel" data-work-panel="2">
+                    <div class="work-card absolute left-8 top-8 w-[56%] rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center gap-3">
+                        <span class="app-icon"><img src="https://www.google.com/s2/favicons?domain=docs.google.com&sz=128" alt="" /></span>
+                        <div><p class="text-sm font-semibold text-ink">Paperwork handled</p><p class="text-[11px] text-muted">Pulled from the message and attachment</p></div>
+                      </div>
+                      <div class="mt-4 rounded-xl border border-line/70 bg-stonePaper/70 p-4 space-y-3">
+                        <div class="doc-line"><span class="doc-label">Customer</span><span class="doc-value">Acme Co.</span></div>
+                        <div class="doc-line"><span class="doc-label">Request</span><span class="doc-value">Quote for 50 units</span></div>
+                        <div class="doc-line"><span class="doc-label">Needed by</span><span class="doc-value">Friday</span></div>
+                        <div class="doc-line"><span class="doc-label">Status</span><span class="status-chip">Ready to review</span></div>
+                      </div>
+                    </div>
+                    <div class="work-card absolute right-8 bottom-10 w-[34%] rounded-2xl border border-white/80 bg-white/68 p-4 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Checked</p>
+                      <div class="mt-3 space-y-2">
+                        <div class="mini-row"><span class="mini-check">✓</span><span>Details complete</span></div>
+                        <div class="mini-row"><span class="mini-check">✓</span><span>Right customer</span></div>
+                        <div class="mini-row"><span class="mini-check">✓</span><span>No duplicates</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 3: Customer updates -->
+                  <div class="work-panel" data-work-panel="3">
+                    <div class="work-card absolute left-8 top-10 w-[54%] rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center gap-3 mb-4">
+                        <span class="app-icon"><img src="https://www.google.com/s2/favicons?domain=hubspot.com&sz=128" alt="" /></span>
+                        <div><p class="text-sm font-semibold text-ink">Customer updated</p><p class="text-[11px] text-muted">Everything in one place</p></div>
+                      </div>
+                      <div class="space-y-3">
+                        <div class="update-row"><span class="update-dot"></span><span>New request received</span><span class="update-time">now</span></div>
+                        <div class="update-row"><span class="update-dot"></span><span>Details saved</span><span class="update-time">now</span></div>
+                        <div class="update-row is-pending"><span class="update-dot"></span><span>Reply ready for approval</span><span class="update-time">next</span></div>
+                      </div>
+                    </div>
+                    <div class="work-card absolute right-8 top-28 w-[34%] rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <p class="text-sm font-semibold text-ink">The right people know</p>
+                      <p class="mt-2 text-sm leading-relaxed text-muted">Sales, support, and ops see the same update.</p>
+                      <div class="mt-4 flex -space-x-2">
+                        <span class="avatar">J</span><span class="avatar avatar-2">M</span><span class="avatar avatar-3">S</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 4: Data entry & records -->
+                  <div class="work-panel" data-work-panel="4">
+                    <div class="work-card absolute left-6 top-8 w-[68%] rounded-2xl border border-white/80 bg-white/72 p-5 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                          <span class="app-icon"><img src="https://www.google.com/s2/favicons?domain=sheets.google.com&sz=128" alt="" /></span>
+                          <div><p class="text-sm font-semibold text-ink">Records updated</p><p class="text-[11px] text-muted">No copy-paste</p></div>
+                        </div>
+                        <span class="status-chip">Synced</span>
+                      </div>
+                      <div class="sheet">
+                        <div class="sheet-row sheet-head"><span>Name</span><span>Request</span><span>Status</span></div>
+                        <div class="sheet-row"><span>Acme Co.</span><span>Quote</span><span class="sheet-pill">Ready</span></div>
+                        <div class="sheet-row"><span>J. Smith</span><span>Follow-up</span><span class="sheet-pill sheet-pill-muted">Scheduled</span></div>
+                        <div class="sheet-row"><span>Northside</span><span>Order</span><span class="sheet-pill">Updated</span></div>
+                      </div>
+                    </div>
+                    <div class="work-card absolute right-6 bottom-12 w-[24%] rounded-2xl border border-white/80 bg-white/72 p-4 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Also updated</p>
+                      <div class="mt-3 flex flex-col gap-3">
+                        <div class="app-row"><span class="app-icon app-icon-sm"><img src="https://www.google.com/s2/favicons?domain=salesforce.com&sz=128" alt="" /></span><span class="text-sm text-ink/80">CRM</span></div>
+                        <div class="app-row"><span class="app-icon app-icon-sm"><img src="https://www.google.com/s2/favicons?domain=quickbooks.intuit.com&sz=128" alt="" /></span><span class="text-sm text-ink/80">Books</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 5: Approvals & handoffs -->
+                  <div class="work-panel" data-work-panel="5">
+                    <div class="work-card absolute left-1/2 top-10 w-[56%] -translate-x-1/2 rounded-2xl border border-white/80 bg-white/75 p-6 shadow-[0_24px_65px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-cobalt/10 text-cobalt">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                      </div>
+                      <p class="text-center text-lg font-semibold text-ink">Ready for your okay</p>
+                      <p class="mt-2 text-center text-sm leading-relaxed text-muted">Weld did the busywork. You decide what goes out.</p>
+                      <div class="mt-5 rounded-xl border border-line/70 bg-stonePaper/70 p-4 space-y-2">
+                        <div class="mini-row"><span class="mini-check">✓</span><span>Details checked</span></div>
+                        <div class="mini-row"><span class="mini-check">✓</span><span>Right place, right person</span></div>
+                        <div class="mini-row"><span class="mini-check">✓</span><span>Nothing sent yet</span></div>
+                      </div>
+                      <div class="mt-5 flex items-center justify-center gap-3">
+                        <span class="approve-btn">Approve</span>
+                        <span class="approve-btn approve-btn-ghost">Review</span>
+                      </div>
+                    </div>
+                    <div class="work-card absolute right-8 bottom-8 w-[28%] rounded-2xl border border-white/80 bg-white/68 p-4 shadow-[0_20px_55px_-30px_rgba(24,24,27,0.35)] backdrop-blur-xl">
+                      <div class="flex items-center gap-3">
+                        <span class="app-icon app-icon-sm"><img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="" /></span>
+                        <div><p class="text-sm font-semibold text-ink">Team notified</p><p class="text-[11px] text-muted">After you approve</p></div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
             </div>
           </div>
-
-
-          <!-- Dynamic Viewport -->
-          <div id="desktop-viewport" class="min-h-[430px] p-4 sm:p-6 bg-paper"></div>
         </div>
-
-        <p id="demo-caption" aria-live="polite" class="mt-3 text-sm text-muted">Tip: click a highlighted warning to fix it, then hit approve.</p>
       </div>
     </section>
 
     <!-- =========================================================
-         5. SCROLL-LINKED HIGHLIGHTING STORY & SAFETY (HUMAN TOUCH)
+         5. BUILT FOR REAL WORK (STACKED SCROLL CARDS)
     ========================================================== -->
-    <section id="workflow" class="border-b border-line bg-stonePaper py-20 sm:py-28 reveal">
+    <section id="workflow" class="relative border-b border-line bg-stonePaper py-20 sm:py-24 lg:py-28">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="max-w-3xl">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Built for real work</p>
-          <h2 id="scroll-lead" class="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
-            It handles the busywork. You keep the final say.
-          </h2>
+          <h2 class="text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.05]">Built for real work.</h2>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">Every business loses time to work that repeats. Weld takes care of it without changing how your team works.</p>
         </div>
 
-        <div class="relative mt-16 pl-8 sm:pl-14">
-          <div class="absolute bottom-6 left-3 top-6 w-[2px] bg-line sm:left-5" aria-hidden="true"></div>
-          <div id="workflow-progress-rail" class="absolute left-3 top-6 w-[2px] bg-cobalt transition-all duration-150 sm:left-5" style="height: 0%;" aria-hidden="true"></div>
+        <div class="stack-wrap mt-14 space-y-5 sm:space-y-7">
+          <div class="stack-card" data-stack="0">
+            <div class="stack-card-inner">
+              <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <div class="max-w-2xl">
+                  <p class="stack-num">01</p>
+                  <h3 class="stack-title">Fits the tools you already use.</h3>
+                  <p class="stack-copy">Weld connects to the inbox, spreadsheets, calendar, and apps your business already runs on. No new system to learn. No big switch.</p>
+                </div>
+                <div class="stack-visual lg:pb-2">
+                  <span class="stack-pill"><img src="https://www.google.com/s2/favicons?domain=gmail.com&sz=128" alt="" />Inbox</span>
+                  <span class="stack-pill"><img src="https://www.google.com/s2/favicons?domain=sheets.google.com&sz=128" alt="" />Sheets</span>
+                  <span class="stack-pill"><img src="https://www.google.com/s2/favicons?domain=slack.com&sz=128" alt="" />Slack</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <div class="space-y-7" id="steps-container">
-            <article class="step-card relative rounded-2xl border border-line bg-paper p-6 sm:p-8">
-              <span class="step-dot absolute -left-[27px] top-8 flex h-4 w-4 items-center justify-center rounded-full border-2 border-lineStrong bg-paper transition-colors sm:-left-[43px] sm:h-5 sm:w-5">
-                <span class="h-1.5 w-1.5 rounded-full bg-transparent"></span>
-              </span>
-              <span class="font-mono text-xs font-semibold text-cobalt">01. FITS RIGHT IN</span>
-              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Works with the tools you already use.</h3>
-              <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted hl-paragraph">
-                No new system to learn. Weld reads the emails, PDFs, and messages you already get and puts the details where they belong.
-              </p>
-            </article>
+          <div class="stack-card" data-stack="1" style="top: 112px;">
+            <div class="stack-card-inner">
+              <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <div class="max-w-2xl">
+                  <p class="stack-num">02</p>
+                  <h3 class="stack-title">Handles the busywork in the background.</h3>
+                  <p class="stack-copy">The copy-paste, the follow-ups, the "did anyone send that?" Weld takes care of it quietly, so your team can focus on the work that actually matters.</p>
+                </div>
+                <div class="stack-visual lg:pb-2">
+                  <span class="stack-pill"><span class="dot"></span>Follow-up sent</span>
+                  <span class="stack-pill"><span class="dot"></span>Record updated</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-            <article class="step-card relative rounded-2xl border border-line bg-paper p-6 sm:p-8">
-              <span class="step-dot absolute -left-[27px] top-8 flex h-4 w-4 items-center justify-center rounded-full border-2 border-lineStrong bg-paper transition-colors sm:-left-[43px] sm:h-5 sm:w-5">
-                <span class="h-1.5 w-1.5 rounded-full bg-transparent"></span>
-              </span>
-              <span class="font-mono text-xs font-semibold text-cobalt">02. CHECKED BEFORE IT MOVES</span>
-              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Mistakes get caught before they cause problems.</h3>
-              <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted hl-paragraph">
-                Missing details, wrong dates, duplicates - Weld flags them so your team sees the issue before it becomes a real one.
-              </p>
-            </article>
-
-            <article class="step-card relative rounded-2xl border border-line bg-paper p-6 sm:p-8">
-              <span class="step-dot absolute -left-[27px] top-8 flex h-4 w-4 items-center justify-center rounded-full border-2 border-lineStrong bg-paper transition-colors sm:-left-[43px] sm:h-5 sm:w-5">
-                <span class="h-1.5 w-1.5 rounded-full bg-transparent"></span>
-              </span>
-              <span class="font-mono text-xs font-semibold text-cobalt">03. YOU APPROVE IT</span>
-              <h3 class="mt-2 text-xl font-bold text-ink sm:text-2xl">Nothing goes out until a person says yes.</h3>
-              <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted hl-paragraph">
-                Every action waits for your signoff. Your team stays in control.
-              </p>
-            </article>
+          <div class="stack-card" data-stack="2" style="top: 128px;">
+            <div class="stack-card-inner">
+              <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <div class="max-w-2xl">
+                  <p class="stack-num">03</p>
+                  <h3 class="stack-title">You stay in control.</h3>
+                  <p class="stack-copy">Weld gets things ready and checks the details. When it matters, a real person gives the okay before anything goes out.</p>
+                </div>
+                <div class="stack-visual lg:pb-2">
+                  <span class="stack-pill"><span class="dot" style="background:#1D4ED8; box-shadow:0 0 0 4px rgba(29,78,216,0.1);"></span>Ready for your okay</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -510,12 +933,11 @@
     <section id="integrations" class="border-b border-line bg-paper py-20 sm:py-24 overflow-hidden reveal">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="max-w-2xl mx-auto text-center">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Plugs into your systems</p>
-          <h2 class="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Works with the tools you already run.
+          <h2 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Works with the tools you already use.
           </h2>
           <p class="mt-3 text-base text-muted">
-            No switching. No new platform to learn. Weld connects what you already have.
+            No new platform to learn. Weld connects what your business already runs on.
           </p>
         </div>
       </div>
@@ -645,10 +1067,10 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="bg-stonePaper py-20 sm:py-24 reveal">
-      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <div class="rounded-3xl border border-lineStrong bg-white p-8 shadow-sm sm:p-12">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Let's talk</p>
+    <section id="contact" class="relative overflow-hidden bg-stonePaper py-20 sm:py-24 reveal">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(ellipse 60% 50% at 20% 20%, rgba(29,78,216,0.08), transparent 60%), radial-gradient(ellipse 40% 40% at 80% 70%, rgba(255,255,255,0.9), transparent 60%);"></div>
+      <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <div class="rounded-3xl border border-white/70 bg-white/55 p-8 shadow-[0_30px_90px_-40px_rgba(24,24,27,0.35)] backdrop-blur-2xl sm:p-12">
           <h2 class="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             One call. We'll see if it's a fit.
           </h2>
@@ -664,7 +1086,7 @@
               (317) 883-9690
             </a>
             <p class="text-sm text-muted">Call or text. Real person, real answer.</p>
-            <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-stonePaper px-4 py-2 text-xs text-muted">
+            <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/60 backdrop-blur-md px-4 py-2 text-xs text-muted shadow-sm">
               <span class="h-2 w-2 rounded-full bg-emerald-500 live-dot"></span>
               Usually answers during business hours
             </div>
@@ -685,7 +1107,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-5">
         <a href="#the-weld" class="hover:text-ink transition">How it works</a>
-        <a href="#desktop-mockup" class="hover:text-ink transition">Live example</a>
+        <a href="#work" class="hover:text-ink transition">What it handles</a>
         <a href="#integrations" class="hover:text-ink transition">Integrations</a>
       </div>
     </div>
@@ -703,19 +1125,19 @@
       --------------------------------------------------------- */
       const canvas = document.getElementById('weld-canvas');
       const stage = document.getElementById('hero-stage');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas ? canvas.getContext('2d') : null;
       const tooltip = document.getElementById('node-tooltip');
       const ttTitle = document.getElementById('tt-title');
       const ttDesc = document.getElementById('tt-desc');
 
       const nodeDefs = [
-        { label: 'Email', rx: 0.64, ry: 0.20, desc: 'Reads inbound POs, quote requests, and urgent threads automatically.' },
-        { label: 'PDF POs', rx: 0.84, ry: 0.28, desc: 'Extracts line items, SKUs, quantities, and ship dates into strict schemas.' },
-        { label: 'ERP', rx: 0.72, ry: 0.48, desc: 'Stages verified sales orders and POs cleanly into NetSuite or SAP.' },
-        { label: 'CRM', rx: 0.88, ry: 0.60, desc: 'Logs quote follow-ups, account notes, and customer confirmations.' },
-        { label: 'Slack', rx: 0.56, ry: 0.36, desc: 'Posts concise signoff alerts and urgent dock/order escalations.' },
-        { label: 'Spreadsheets', rx: 0.64, ry: 0.78, desc: 'Syncs clean rows into Excel or Google Sheets with zero copy-paste.' },
-        { label: 'Billing', rx: 0.84, ry: 0.82, desc: 'Flags invoice mismatches, pricing tiers, and billing holds early.' }
+        { label: 'Email', rx: 0.64, ry: 0.20, desc: 'New requests, questions, and approvals come in here.' },
+        { label: 'Forms', rx: 0.84, ry: 0.28, desc: 'Website forms and intake details land in the same flow.' },
+        { label: 'Spreadsheets', rx: 0.72, ry: 0.48, desc: 'Rows get updated without copy-paste.' },
+        { label: 'CRM', rx: 0.88, ry: 0.60, desc: 'Contacts, notes, and next steps stay in sync.' },
+        { label: 'Slack', rx: 0.56, ry: 0.36, desc: 'Your team gets a clear heads-up when something needs attention.' },
+        { label: 'Calendar', rx: 0.64, ry: 0.78, desc: 'Follow-ups and reminders get scheduled automatically.' },
+        { label: 'Billing', rx: 0.84, ry: 0.82, desc: 'Invoices and payments stay connected to the rest of the work.' }
       ];
 
       let nodes = [];
@@ -727,6 +1149,7 @@
       const mouse = { x: -999, y: -999, active: false };
 
       function resizeCanvas() {
+        if (!canvas || !stage || !ctx) return;
         const rect = stage.getBoundingClientRect();
         width = rect.width;
         height = rect.height;
@@ -766,6 +1189,7 @@
       }
 
       function showTooltip(idx) {
+        if (!tooltip) return;
         if (idx < 0) {
           tooltip.classList.add('hidden');
           return;
@@ -779,37 +1203,42 @@
         tooltip.style.transform = `translate3d(${left}px, ${top}px, 0)`;
       }
 
-      stage.addEventListener('mousemove', (e) => {
-        const rect = stage.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-        mouse.active = true;
-        hoveredIdx = hitTestNode(mouse.x, mouse.y);
-        showTooltip(hoveredIdx >= 0 ? hoveredIdx : selectedIdx);
-      }, { passive: true });
+      if (stage) {
+        stage.addEventListener('mousemove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.active = true;
+          hoveredIdx = hitTestNode(mouse.x, mouse.y);
+          showTooltip(hoveredIdx >= 0 ? hoveredIdx : selectedIdx);
+        }, { passive: true });
 
-      canvas.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Escape') return;
-        if (e.key === 'Escape') { selectedIdx = -1; hoveredIdx = -1; tooltip.style.display = 'none'; return; }
-        e.preventDefault();
-        const dir = e.key === 'ArrowRight' ? 1 : -1;
-        selectedIdx = ((selectedIdx < 0 ? 0 : selectedIdx + dir) + nodes.length) % nodes.length;
-        hoveredIdx = selectedIdx;
-        showTooltip(selectedIdx);
-        renderCanvasOnceIfReduced();
-      });
-      stage.addEventListener('mouseleave', () => {
-        mouse.active = false;
-        hoveredIdx = -1;
-        showTooltip(selectedIdx);
-      });
+        stage.addEventListener('mouseleave', () => {
+          mouse.active = false;
+          hoveredIdx = -1;
+          showTooltip(selectedIdx);
+        });
 
-      stage.addEventListener('click', (e) => {
-        const rect = stage.getBoundingClientRect();
-        const hit = hitTestNode(e.clientX - rect.left, e.clientY - rect.top);
-        selectedIdx = hit === selectedIdx ? -1 : hit;
-        showTooltip(selectedIdx);
-      });
+        stage.addEventListener('click', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const hit = hitTestNode(e.clientX - rect.left, e.clientY - rect.top);
+          selectedIdx = hit === selectedIdx ? -1 : hit;
+          showTooltip(selectedIdx);
+        });
+      }
+
+      if (canvas) {
+        canvas.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Escape') return;
+          if (e.key === 'Escape') { selectedIdx = -1; hoveredIdx = -1; showTooltip(-1); return; }
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          selectedIdx = ((selectedIdx < 0 ? 0 : selectedIdx + dir) + nodes.length) % nodes.length;
+          hoveredIdx = selectedIdx;
+          showTooltip(selectedIdx);
+          renderCanvasOnceIfReduced();
+        });
+      }
 
       function spawnPacket(a, b) {
         if (packets.length > 22) return;
@@ -818,10 +1247,10 @@
 
       function renderCanvasOnceIfReduced(){ if (prefersReducedMotion) renderCanvas(); }
       function renderCanvas() {
+        if (!ctx) return;
         ctx.clearRect(0, 0, width, height);
         const activeIdx = hoveredIdx >= 0 ? hoveredIdx : selectedIdx;
 
-        // Update node motion
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
           n.phase += n.speed;
@@ -842,7 +1271,6 @@
           n.y += (ty - n.y) * 0.09;
         }
 
-        // Draw weld lines between nodes
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
             const a = nodes[i];
@@ -858,12 +1286,11 @@
               ctx.lineWidth = emphasized ? 2.2 : 1.25;
               ctx.stroke();
 
-              if (Math.random() < (emphasized ? 0.025 : 0.005)) spawnPacket(a, b);
+              if (!prefersReducedMotion && Math.random() < (emphasized ? 0.025 : 0.005)) spawnPacket(a, b);
             }
           }
         }
 
-        // Cursor tether lines
         if (mouse.active) {
           nodes.forEach((n) => {
             const d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
@@ -880,7 +1307,6 @@
           });
         }
 
-        // Glowing data packets
         packets = packets.filter((p) => p.t < 1);
         packets.forEach((p) => {
           p.t += p.speed;
@@ -892,7 +1318,6 @@
           ctx.fill();
         });
 
-        // Draw crisp app pills
         ctx.font = '600 12px "JetBrains Mono", ui-monospace, monospace';
         ctx.textBaseline = 'middle';
         nodes.forEach((n, idx) => {
@@ -937,14 +1362,15 @@
       window.addEventListener('resize', resizeCanvas);
       window.addEventListener('load', () => {
         resizeCanvas();
-        // Seed a few packets for motion immediately
-        spawnPacket(nodes[0], nodes[2]);
-        spawnPacket(nodes[1], nodes[4]);
-        renderCanvas(); // draw once (and loop continues only when motion allowed)
+        if (nodes.length >= 5) {
+          spawnPacket(nodes[0], nodes[2]);
+          spawnPacket(nodes[1], nodes[4]);
+        }
+        if (ctx) renderCanvas();
       });
 
       /* ---------------------------------------------------------
-         2. SIGNATURE SCROLL-DRIVEN "THE WELD" ANIMATION
+         2. SCROLL-DRIVEN "THE WELD" ANIMATION
       --------------------------------------------------------- */
       const weldSection = document.getElementById('the-weld');
       const weldLeft = document.getElementById('weld-left-card');
@@ -956,6 +1382,7 @@
       const weldScrollBar = document.getElementById('weld-scroll-bar');
       const weldStatusText = document.getElementById('weld-status-text');
       const weldStatusDot = document.getElementById('weld-status-dot');
+      const weldPill = document.getElementById('weld-pill');
       const destErp = document.getElementById('dest-erp');
       const destCrm = document.getElementById('dest-crm');
       const destSlack = document.getElementById('dest-slack');
@@ -963,361 +1390,176 @@
       const destCrmBadge = document.getElementById('dest-crm-badge');
       const destSlackBadge = document.getElementById('dest-slack-badge');
       const weldFields = document.querySelectorAll('.weld-field');
-      const lbls = [
-        document.getElementById('lbl-step-1'),
-        document.getElementById('lbl-step-2'),
-        document.getElementById('lbl-step-3'),
-        document.getElementById('lbl-step-4')
-      ];
+      const weldSteps = document.querySelectorAll('.weld-step[data-step]');
 
       function updateWeldScroll() {
+        if (!weldSection) return;
         const rect = weldSection.getBoundingClientRect();
         const scrollable = Math.max(rect.height - window.innerHeight, 1);
         const p = Math.max(0, Math.min(1, -rect.top / scrollable));
 
-        // Progress bar
-        weldScrollBar.style.transform = `scaleX(${Math.max(0.04, p)})`;
+        if (weldScrollBar) weldScrollBar.style.transform = `scaleX(${Math.max(0.04, p)})`;
 
-        // Glide left & right cards gently closer (desktop)
         const offset = (1 - Math.min(1, p * 1.25)) * 28;
-        if (window.innerWidth >= 768) {
-          weldLeft.style.transform = `translate3d(${-offset}px, 0, 0)`;
-          weldRight.style.transform = `translate3d(${offset}px, 0, 0)`;
-        } else {
-          weldLeft.style.transform = 'translate3d(0,0,0)';
-          weldRight.style.transform = 'translate3d(0,0,0)';
+        if (weldLeft && weldRight) {
+          if (window.innerWidth >= 768) {
+            weldLeft.style.transform = `translate3d(${-offset}px, 0, 0)`;
+            weldRight.style.transform = `translate3d(${offset}px, 0, 0)`;
+          } else {
+            weldLeft.style.transform = 'translate3d(0,0,0)';
+            weldRight.style.transform = 'translate3d(0,0,0)';
+          }
         }
 
-        // Draw cobalt weld beams smoothly
         const beamP = Math.max(0, Math.min(1, (p - 0.1) / 0.55));
-        beamTop.style.strokeDashoffset = String(180 * (1 - beamP));
-        beamMid.style.strokeDashoffset = String(120 * (1 - beamP));
-        beamBot.style.strokeDashoffset = String(180 * (1 - beamP));
+        if (beamTop) beamTop.style.strokeDashoffset = String(30 * (1 - beamP));
+        if (beamMid) beamMid.style.strokeDashoffset = String(24 * (1 - beamP));
+        if (beamBot) beamBot.style.strokeDashoffset = String(30 * (1 - beamP));
 
-        // Highlight parsed fields
         weldFields.forEach((f) => {
-          if (p > 0.28) {
-            f.classList.add('bg-cobaltSoft', 'text-cobalt', 'font-semibold');
-          } else {
-            f.classList.remove('bg-cobaltSoft', 'text-cobalt', 'font-semibold');
-          }
+          if (p > 0.28) f.classList.add('bg-cobaltSoft', 'text-cobalt', 'font-semibold');
+          else f.classList.remove('bg-cobaltSoft', 'text-cobalt', 'font-semibold');
         });
 
-        // Show Human Signoff Checkpoint around 48%-85%
-        if (p >= 0.45 && p < 0.85) {
-          weldCheckpoint.style.opacity = '1';
-          weldCheckpoint.style.transform = 'translate(-50%, -50%) scale(1)';
-        } else {
-          weldCheckpoint.style.opacity = '0';
-          weldCheckpoint.style.transform = 'translate(-50%, -50%) scale(0.9)';
+        if (weldCheckpoint) {
+          if (p >= 0.45 && p < 0.85) {
+            weldCheckpoint.style.opacity = '1';
+            weldCheckpoint.style.transform = 'translate(-50%, -50%) scale(1)';
+          } else {
+            weldCheckpoint.style.opacity = '0';
+            weldCheckpoint.style.transform = 'translate(-50%, -50%) scale(0.9)';
+          }
         }
 
-        // Update destination card glow & badges
-        const syncReady = p >= 0.65;
+        const syncReady = p >= 0.62;
         const welded = p >= 0.86;
-        [
-          [destErp, destErpBadge, 'synced'],
-          [destCrm, destCrmBadge, 'logged'],
-          [destSlack, destSlackBadge, 'notified']
-        ].forEach(([card, badge, word]) => {
+        const dests = [
+          [destErp, destErpBadge, 'Ready'],
+          [destCrm, destCrmBadge, 'Ready'],
+          [destSlack, destSlackBadge, 'Ready']
+        ];
+        dests.forEach(([card, badge, word]) => {
+          if (!card || !badge) return;
+          card.classList.toggle('is-ready', syncReady && !welded);
+          card.classList.toggle('is-done', welded);
           if (welded) {
-            card.classList.add('border-cobalt', 'bg-cobaltSoft/30');
-            badge.className = 'rounded bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-800';
-            badge.textContent = `OK ${word}`;
+            badge.className = 'rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-semibold text-emerald-800';
+            badge.textContent = word;
           } else if (syncReady) {
-            card.classList.add('border-cobalt/60');
-            card.classList.remove('bg-cobaltSoft/30');
-            badge.className = 'rounded bg-cobaltSoft px-2 py-0.5 font-mono text-[10px] font-semibold text-cobalt';
-            badge.textContent = 'staged';
+            badge.className = 'rounded-full bg-cobaltSoft px-2.5 py-1 text-[10px] font-semibold text-cobalt';
+            badge.textContent = 'In progress';
           } else {
-            card.classList.remove('border-cobalt', 'border-cobalt/60', 'bg-cobaltSoft/30');
-            badge.className = 'rounded bg-stonePaper px-2 py-0.5 font-mono text-[10px] text-muted';
+            badge.className = 'rounded-full bg-stonePaper px-2.5 py-1 text-[10px] font-medium text-muted';
             badge.textContent = 'waiting';
           }
         });
 
-        // Status pill & step labels
         let stageIdx = 0;
         if (p < 0.25) {
-          weldStatusText.textContent = 'Drafting';
-          weldStatusDot.className = 'h-2.5 w-2.5 rounded-full bg-zinc-400';
+          if (weldStatusText) weldStatusText.textContent = 'Watching the work come in';
+          if (weldStatusDot) weldStatusDot.className = 'h-2 w-2 rounded-full bg-zinc-400 transition-colors';
+          if (weldPill) weldPill.textContent = 'Listening';
           stageIdx = 0;
         } else if (p < 0.55) {
-          weldStatusText.textContent = 'Checking Rules';
-          weldStatusDot.className = 'h-2.5 w-2.5 rounded-full bg-amber-500';
+          if (weldStatusText) weldStatusText.textContent = 'Handling the busywork';
+          if (weldStatusDot) weldStatusDot.className = 'h-2 w-2 rounded-full bg-amber-500 transition-colors';
+          if (weldPill) weldPill.textContent = 'Working';
           stageIdx = 1;
         } else if (p < 0.85) {
-          weldStatusText.textContent = 'Waiting for approval';
-          weldStatusDot.className = 'h-2.5 w-2.5 rounded-full bg-cobalt';
+          if (weldStatusText) weldStatusText.textContent = 'Waiting for your okay';
+          if (weldStatusDot) weldStatusDot.className = 'h-2 w-2 rounded-full bg-cobalt transition-colors';
+          if (weldPill) weldPill.textContent = 'Ready for review';
           stageIdx = 2;
         } else {
-          weldStatusText.textContent = 'Approved and ready';
-          weldStatusDot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-500';
-          stageIdx = 3;
+          if (weldStatusText) weldStatusText.textContent = 'Done - with your approval';
+          if (weldStatusDot) weldStatusDot.className = 'h-2 w-2 rounded-full bg-emerald-500 transition-colors';
+          if (weldPill) weldPill.textContent = 'Done';
+          stageIdx = 2;
         }
-        lbls.forEach((l, i) => {
-          l.className = i === stageIdx ? 'font-semibold text-cobalt' : (i < stageIdx ? 'font-medium text-ink' : 'text-muted');
-        });
+        weldSteps.forEach((el, i) => el.classList.toggle('is-active', i === stageIdx));
       }
 
       /* ---------------------------------------------------------
-         3. AUTO-PLAYING VIDEO-STYLE DESKTOP MOCKUP
+         3. ALVEN-STYLE "WHAT IT HANDLES" (scroll-driven)
       --------------------------------------------------------- */
-      const wfData = {
-        po: {
-          url: 'app.weld.local/staging/order-po-intake',
-          beforeText: 'Re-typing PO #4089 from PDF into NetSuite... copying SKU-402 qty: 24 (typo! should be 240)... checking old spreadsheet...',
-          fields: [
-            { k: 'po_number', v: '4089', src: 'Extracted from PO_4089.pdf header' },
-            { k: 'customer', v: 'Midwest Industrial', src: 'Matched CRM account #AC-204' },
-            { k: 'sku_line', v: 'SKU-402 x 240', src: 'PDF line item #1 table' },
-            { k: 'ship_date', v: 'Dec 30, 2026', src: 'Email body paragraph 1' },
-            { k: 'freight_wt', v: 'FLAGGED: missing', src: 'Required by carrier rule #04', flagged: true }
-          ],
-          rules: [
-            { ok: true, label: '[OK] PO Deduplicated', detail: 'No duplicate PO #4089 found in ERP.' },
-            { ok: false, label: '[!] Freight Weight', detail: 'Missing weight field-click field to enter inline.' },
-            { ok: true, label: '[OK] Ship Date Valid', detail: 'Dec 30 falls on a valid dock business day.' }
-          ],
-          draft: 'Hi team - PO #4089 is staged for SKU-402 A-240 (240 units) shipping Dec 30. Please confirm total freight weight before dispatch.'
-        },
-        quotes: {
-          url: 'app.weld.local/staging/quotes-followups',
-          beforeText: "Searching Outlook for Dave's bracket request... opening Q3_Prices_OLD.xlsx... forgot to follow up 2 days ago...",
-          fields: [
-            { k: 'account', v: 'Northstar Fab', src: 'Matched CRM Opportunity #912' },
-            { k: 'item', v: 'Steel Brackets x 500', src: 'Email subject + body' },
-            { k: 'unit_price', v: '$14.80 (Q4 tier)', src: 'Approved price matrix' },
-            { k: 'total', v: '$7,400.00', src: 'Calculated deterministically' },
-            { k: 'follow_up', v: 'Dec 28 09:00 EST', src: 'Auto-scheduled reminder', flagged: false }
-          ],
-          rules: [
-            { ok: true, label: '[OK] Current Q4 Tier', detail: 'Uses latest approved margin table.' },
-            { ok: true, label: '[OK] Margin >= 28%', detail: 'Passes minimum quote margin policy.' },
-            { ok: true, label: '[OK] CRM Linked', detail: 'Attached to active deal #OPP-912.' }
-          ],
-          draft: 'Hi Dave - updated quote attached for 500 brackets at $14.80/unit ($7,400 total). Ready to lock in January production.'
-        },
-        inbox: {
-          url: 'app.weld.local/staging/inbox-triage',
-          beforeText: 'Scrolling 132 unread messages in ops@company.com... urgent truck delay buried under 14 newsletter blasts...',
-          fields: [
-            { k: 'priority', v: 'HIGH - Urgent', src: 'Detected delay keyword + dock SLA' },
-            { k: 'category', v: 'Carrier Delay', src: 'Rule classifier v2' },
-            { k: 'route_to', v: '#dock-alerts', src: 'Escalation routing table' },
-            { k: 'order_ref', v: 'PO #48102', src: 'Matched active shipment' },
-            { k: 'sla_left', v: '14 min left', src: 'Computed from dock window', flagged: true }
-          ],
-          rules: [
-            { ok: true, label: '[OK] Owner Assigned', detail: 'Routed directly to Logistics Lead.' },
-            { ok: false, label: '[!] SLA Alert', detail: '14 minutes remaining on dock window.' },
-            { ok: true, label: '[OK] Thread Deduped', detail: 'Merged 3 duplicate carrier replies.' }
-          ],
-          draft: 'Escalated to #dock-alerts with PO #48102 attached. Draft reply ready for carrier confirmation once reviewed.'
-        }
-      };
+      const workSection = document.getElementById('work');
+      const workItems = Array.from(document.querySelectorAll('.work-item[data-work]'));
+      const workPanels = Array.from(document.querySelectorAll('.work-panel[data-work-panel]'));
+      const workPill = document.getElementById('work-pill');
+      const workPills = [
+        'Handled by Weld',
+        'Handled by Weld',
+        'Handled by Weld',
+        'Handled by Weld',
+        'Handled by Weld',
+        'Handled by Weld'
+      ];
+      let activeWork = 0;
+      let workLockUntil = 0;
 
-      let demoMode = 'after';
-      let demoWf = 'po';
-      let signedOff = { po: false, quotes: false, inbox: false };
-      let ruleNote = 'Click a rule to see what it checked.';
-
-      const btnBefore = document.getElementById('btn-mode-before');
-      const btnAfter = document.getElementById('btn-mode-after');
-      const chromeUrl = document.getElementById('chrome-url');
-      const chromeBadge = document.getElementById('chrome-badge');
-      const viewport = document.getElementById('desktop-viewport');
-      const wfTabs = document.querySelectorAll('.wf-tab');
-
-      function renderMockup() {
-        const d = wfData[demoWf];
-        chromeUrl.textContent = demoMode === 'after' ? d.url : 'multiple-tabs.local / manual-rekeying';
-
-        if (demoMode === 'before') {
-          btnBefore.className = 'rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white shadow-sm transition';
-          btnAfter.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-muted hover:text-ink transition';
-          chromeBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-red-50 border border-red-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-red-700';
-          chromeBadge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>Manual';
-
-          viewport.innerHTML = `
-            <div class="grid gap-4 md:grid-cols-2">
-              <div class="rounded-xl border border-red-200 bg-white p-4">
-                <div class="mb-2 flex items-center justify-between border-b border-line pb-2 font-mono text-xs font-semibold text-ink">
-                  <span>Manual copy-paste</span>
-                  <span class="text-red-600">Manual</span>
-                </div>
-                <p class="font-mono text-xs leading-relaxed text-red-800 typing-caret">${d.beforeText}</p>
-              </div>
-              <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-2 font-mono text-xs text-amber-900">
-                <p class="font-bold">What goes wrong:</p>
-                <p>! Copy-paste mistakes</p>
-                <p>! Missing details and outdated info</p>
-                <p>! No clear record of what happened</p>
-              </div>
-            </div>`;
-        } else {
-          btnAfter.className = 'rounded-lg bg-cobalt px-4 py-2 text-xs font-semibold text-white shadow-sm transition';
-          btnBefore.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-muted hover:text-ink transition';
-          const isSigned = signedOff[demoWf];
-          chromeBadge.className = isSigned
-            ? 'inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700'
-            : 'inline-flex items-center gap-1.5 rounded-full bg-cobaltSoft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cobalt';
-          chromeBadge.innerHTML = isSigned
-            ? '<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Approved'
-            : '<span class="h-1.5 w-1.5 rounded-full bg-cobalt live-dot"></span>Waiting for approval';
-
-          const fieldsHtml = d.fields.map((f, i) => `
-            <div class="group flex flex-wrap items-center justify-between gap-2 border-b border-line py-2 last:border-0" title="${f.src}">
-              <span class="font-mono text-[11px] text-muted">${f.k}</span>
-              ${f.flagged
-                ? `<input data-fi="${i}" value="${f.v}" class="inline-edit rounded border border-amber-300 bg-amber-50 px-2 py-0.5 text-right font-mono text-xs font-semibold text-amber-900 focus:border-cobalt focus:bg-white focus:outline-none" />`
-                : `<span class="font-mono text-xs font-medium text-ink group-hover:text-cobalt">${f.v}</span>`}
-            </div>`).join('');
-
-          const rulesHtml = d.rules.map((r, i) => `
-            <button type="button" data-ri="${i}" class="rule-pill rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition ${r.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:border-emerald-400' : 'border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-500'}">
-              ${r.label}
-            </button>`).join('');
-
-          viewport.innerHTML = `
-            <div class="grid gap-5 lg:grid-cols-12">
-              <div class="lg:col-span-7 rounded-xl border border-line bg-white p-4 sm:p-5">
-                <div class="mb-2 flex items-center justify-between border-b border-line pb-2.5">
-                  <span class="text-sm font-bold text-ink">Pulled in and checked</span>
-                  <span class="font-mono text-[10px] text-muted">Hover a field to see where it came from</span>
-                </div>
-                <div>${fieldsHtml}</div>
-                <div class="mt-4 flex flex-wrap gap-2">${rulesHtml}</div>
-                <p id="rule-inspector" role="status" aria-live="polite" class="mt-2.5 rounded-lg bg-stonePaper px-3 py-1.5 font-mono text-[11px] text-muted">${ruleNote}</p>
-              </div>
-              <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-line bg-white p-4 sm:p-5">
-                <div>
-                  <p class="font-mono text-[10px] uppercase tracking-wider text-muted">Ready to send (after approval)</p>
-                  <div class="mt-2 rounded-lg border border-line bg-paper p-3 text-xs leading-relaxed text-ink">${d.draft}</div>
-                </div>
-                <div class="mt-5">
-                  <button id="signoff-btn" type="button" class="flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition ${isSigned ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-cobalt text-white hover:bg-cobaltDark'}">
-                    ${isSigned ? 'OK Signed Off &amp; Synced' : 'Sign Off &amp; Send'}
-                  </button>
-                  <p class="mt-2 text-center font-mono text-[10px] text-muted">
-                    ${isSigned ? 'Audit event logged - click to reset' : 'Nothing leaves staging until approved'}
-                  </p>
-                </div>
-              </div>
-            </div>`;
-
-          // Inline editing
-          viewport.querySelectorAll('.inline-edit').forEach((inp) => {
-            inp.addEventListener('change', (e) => {
-              const fi = Number(e.target.dataset.fi);
-              wfData[demoWf].fields[fi].v = e.target.value;
-              wfData[demoWf].fields[fi].flagged = false;
-              renderMockup();
-            });
-          });
-
-          // Rule inspector
-          viewport.querySelectorAll('.rule-pill').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const r = wfData[demoWf].rules[Number(btn.dataset.ri)];
-              ruleNote = `${r.label}: ${r.detail}`;
-              document.getElementById('rule-inspector').textContent = ruleNote;
-            });
-          });
-
-          document.getElementById('signoff-btn').addEventListener('click', () => {
-            signedOff[demoWf] = !signedOff[demoWf];
-            renderMockup();
-          });
-        }
+      function setWork(index, source) {
+        const i = Math.max(0, Math.min(workPanels.length - 1, index));
+        activeWork = i;
+        workItems.forEach((btn, idx) => {
+          const on = idx === i;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-current', on ? 'true' : 'false');
+        });
+        workPanels.forEach((panel, idx) => panel.classList.toggle('is-active', idx === i));
+        if (workPill) workPill.textContent = workPills[i] || 'Handled by Weld';
+        if (source === 'click') workLockUntil = performance.now() + 900;
       }
 
-      btnBefore.addEventListener('click', () => { demoMode = 'before'; renderMockup(); });
-      btnAfter.addEventListener('click', () => { demoMode = 'after'; renderMockup(); });
-
-      wfTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          demoWf = tab.dataset.wf;
-          signedOff[demoWf] = false;
-          ruleNote = 'Click a rule to see what it checked.';
-          wfTabs.forEach((t) => {
-            const active = t === tab;
-            t.setAttribute('aria-selected', String(active));
-            t.className = active
-              ? 'wf-tab rounded-lg border border-ink bg-ink px-4 py-2 text-sm font-medium text-white transition'
-              : 'wf-tab rounded-lg border border-lineStrong bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-ink';
-          });
-          renderMockup();
+      workItems.forEach((btn) => {
+        btn.addEventListener('click', () => setWork(Number(btn.dataset.work || 0), 'click'));
+        btn.addEventListener('mouseenter', () => {
+          if (window.matchMedia('(hover: hover)').matches) setWork(Number(btn.dataset.work || 0), 'hover');
         });
       });
 
-      renderMockup();
-
-      /* ---------------------------------------------------------
-         4. SCROLL-LINKED WORD HIGHLIGHTING & RAIL
-      --------------------------------------------------------- */
-      function wrapWords(el, cobaltWords = []) {
-        const words = el.textContent.trim().split(/\s+/);
-        el.innerHTML = words.map((w) => {
-          const clean = w.toLowerCase().replace(/[^a-z0-9]/g, '');
-          return `<span class="hl-word ${cobaltWords.includes(clean) ? 'is-cobalt' : ''}">${w}</span>`;
-        }).join(' ');
-      }
-
-      const scrollLead = document.getElementById('scroll-lead');
-      wrapWords(scrollLead, ['handles', 'busywork', 'keep', 'final', 'say']);
-      document.querySelectorAll('.hl-paragraph').forEach((p) => wrapWords(p, ['weld', 'flags', 'details', 'approval', 'control', 'signoff']));
-
-      const leadWords = scrollLead.querySelectorAll('.hl-word');
-      const stepCards = document.querySelectorAll('.step-card');
-      const progressRail = document.getElementById('workflow-progress-rail');
-      const stepsContainer = document.getElementById('steps-container');
-
-      function updateStoryScroll() {
+      function updateWorkScroll() {
+        if (!workSection || workPanels.length === 0) return;
+        if (performance.now() < workLockUntil) return;
+        const rect = workSection.getBoundingClientRect();
         const vh = window.innerHeight;
-        const lr = scrollLead.getBoundingClientRect();
-        const lp = Math.max(0, Math.min(1, (vh * 0.85 - lr.top) / (vh * 0.45)));
-        const lCount = Math.floor(lp * leadWords.length);
-        leadWords.forEach((w, i) => w.classList.toggle('is-lit', i <= lCount));
+        const total = rect.height + vh * 0.2;
+        const progressed = vh * 0.55 - rect.top;
+        const p = Math.max(0, Math.min(1, progressed / Math.max(total, 1)));
+        const idx = Math.min(workPanels.length - 1, Math.floor(p * workPanels.length));
+        if (idx !== activeWork) setWork(idx, 'scroll');
+      }
 
-        const cr = stepsContainer.getBoundingClientRect();
-        const rp = Math.max(0, Math.min(1, (vh * 0.65 - cr.top) / Math.max(cr.height, 1)));
-        progressRail.style.height = `${Math.round(rp * 92)}%`;
-
-        stepCards.forEach((card) => {
-          const r = card.getBoundingClientRect();
-          const active = r.top < vh * 0.72;
-          card.classList.toggle('is-active', active);
-          const dot = card.querySelector('.step-dot');
-          dot.style.borderColor = active ? '#1D4ED8' : '#D4D4D8';
-          dot.querySelector('span').style.backgroundColor = active ? '#1D4ED8' : 'transparent';
-
-          const words = card.querySelectorAll('.hl-word');
-          const pp = Math.max(0, Math.min(1, (vh * 0.82 - r.top) / (vh * 0.35)));
-          const pCount = Math.floor(pp * words.length);
-          words.forEach((w, i) => w.classList.toggle('is-lit', i <= pCount));
+      /* ---------------------------------------------------------
+         4. STACKED "BUILT FOR REAL WORK" CARDS
+      --------------------------------------------------------- */
+      const stackCards = Array.from(document.querySelectorAll('.stack-card[data-stack]'));
+      function updateStackCards() {
+        if (!stackCards.length) return;
+        const stickyTop = window.innerWidth >= 640 ? 96 : 84;
+        const vh = window.innerHeight;
+        stackCards.forEach((card, i) => {
+          const inner = card.querySelector('.stack-card-inner');
+          if (!inner) return;
+          const next = stackCards[i + 1];
+          let t = 0;
+          if (next) {
+            const nextRect = next.getBoundingClientRect();
+            const start = vh * 0.95;
+            const end = stickyTop + 20;
+            t = Math.max(0, Math.min(1, (start - nextRect.top) / Math.max(start - end, 1)));
+          }
+          const scale = 1 - t * 0.045;
+          const y = -t * 10;
+          const dim = 1 - t * 0.35;
+          const blur = t * 1.2;
+          inner.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
+          inner.style.opacity = String(dim);
+          inner.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none';
         });
       }
 
-      // Unified passive scroll handler via rAF
-      let scrollTicking = false;
-      window.addEventListener('scroll', () => {
-        if (!scrollTicking) {
-          requestAnimationFrame(() => {
-            updateWeldScroll();
-            updateStoryScroll();
-            scrollTicking = false;
-          });
-          scrollTicking = true;
-        }
-      }, { passive: true });
-      window.addEventListener('load', () => {
-        updateWeldScroll();
-        updateStoryScroll();
-      });
-
       /* ---------------------------------------------------------
-         5. SMALL LIFE TOUCHES (REVEAL ON SCROLL)
+         5. REVEAL ON SCROLL
       --------------------------------------------------------- */
       const revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
@@ -1329,6 +1571,33 @@
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
 
+      /* ---------------------------------------------------------
+         6. UNIFIED SCROLL HANDLER
+      --------------------------------------------------------- */
+      let scrollTicking = false;
+      function onScroll() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          updateWeldScroll();
+          updateWorkScroll();
+          updateStackCards();
+          scrollTicking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        updateWeldScroll();
+        updateWorkScroll();
+        updateStackCards();
+      });
+      window.addEventListener('load', () => {
+        setWork(0, 'init');
+        updateWeldScroll();
+        updateWorkScroll();
+        updateStackCards();
+      });
     })();
   </script>
 </body>
