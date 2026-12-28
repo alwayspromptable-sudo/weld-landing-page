@@ -934,8 +934,7 @@
         const io = new IntersectionObserver((entries) => {
           entries.forEach(e => { if (e.isIntersecting) { start(); } else { stop(); } });
         }, { threshold: 0.25 });
-        /* shell already declared above */
-        if (shell) io.observe(shell); else start();
+          if (shell) io.observe(shell); else start();
       } else { start(); }
       window.addEventListener('resize', () => placeCursorForStep(idx));
     })();
