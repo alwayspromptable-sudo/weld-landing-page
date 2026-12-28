@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weld | Automate the desk work that slows your operation down</title>
-  <meta name="description" content="Weld builds custom automations for the work that runs your business. We connect the tools you already use, handle repetitive desk work, and keep a real person in control before anything important goes out." />
+  <title>Weld | The work behind the work, handled for Indianapolis businesses</title>
+  <meta name="description" content="Weld builds custom systems for the work that runs your business. We connect the tools you already use, handle the repetitive desk work, and keep a real person in control before anything important goes out." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23110f0d'/%3E%3Ctext x='16' y='21' font-size='16' text-anchor='middle' fill='%23f2c06a' font-family='Georgia,serif'%3EW%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@
     .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0908}
     .hero-media{position:absolute;inset:0;z-index:0}
     .hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.52) contrast(1.05);transform:scale(1.02)}
-    .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,10,9,.92) 0%,rgba(11,10,9,.74) 34%,rgba(11,10,9,.38) 68%,rgba(11,10,9,.28) 100%),linear-gradient(180deg,rgba(11,10,9,.42) 0%,rgba(11,10,9,.08) 30%,rgba(11,10,9,.55) 72%,rgba(11,10,9,.96) 100%)}
+    .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,10,9,.90) 0%,rgba(11,10,9,.68) 32%,rgba(11,10,9,.34) 64%,rgba(11,10,9,.24) 100%),linear-gradient(180deg,rgba(11,10,9,.28) 0%,rgba(11,10,9,.06) 26%,rgba(11,10,9,.50) 72%,rgba(11,10,9,.96) 100%)}
     .hero-grid{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:88px 88px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 85%)}
     .hero-content{position:relative;z-index:2;max-width:920px}
     .hero h1{margin:22px 0 0;font-size:clamp(2.8rem,7.4vw,5.8rem);line-height:.94;letter-spacing:-.055em;font-weight:600;max-width:980px;text-wrap:balance}
@@ -61,12 +61,116 @@
     .hero-world .ring{inset:0;border:1px solid rgba(242,192,106,.16);box-shadow:0 0 120px rgba(242,192,106,.05) inset}
     .hero-world .r2{inset:12%;border-color:rgba(255,255,255,.08)}
     .hero-world .r3{inset:28%;border-color:rgba(242,192,106,.12)}
-    .hero-world .orbit{inset:18%;border:1px solid rgba(255,255,255,.06);transform:rotate(-18deg)}
+    .hero-world .orbit{inset:18%;border:1px solid rgba(255,255,255,.06);transform:rotate(-18deg);animation:orbitSpin 28s linear infinite}
+    @keyframes orbitSpin{to{transform:rotate(342deg)}}
     .hero-world .orbit:before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#f2c06a;box-shadow:0 0 0 10px rgba(242,192,106,.08),0 0 24px rgba(242,192,106,.35)}
     .hero-world .orbit:after{content:"";position:absolute;right:12%;bottom:10%;width:6px;height:6px;border-radius:50%;background:rgba(245,241,235,.75);box-shadow:0 0 0 8px rgba(255,255,255,.04)}
     .hero-world .glow{inset:22%;background:radial-gradient(circle at 50% 45%, rgba(242,192,106,.18), rgba(242,192,106,0) 68%);filter:blur(8px)}
-    @media (max-width:860px){.hero-world{right:-18%;top:6%;width:min(92vw,620px);opacity:.55}}
-    @media (max-width:640px){.hero-world{right:-28%;top:10%;opacity:.4}}
+
+    /* Hero layout: copy + interactive demo (Alven-style top demo) */
+    .alven-hero .hero-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:34px;align-items:end;position:relative;z-index:2}
+    .alven-hero .hero-content{max-width:640px}
+    .alven-hero .hero-sub{max-width:600px}
+    .hero-proof-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+    /* Mac-style demo window */
+    .hero-demo{width:100%;max-width:760px;justify-self:end}
+    .demo-shell{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(30,28,26,.96),rgba(16,15,14,.96));box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04) inset;transform:perspective(1400px) rotateY(-4deg) rotateX(2deg);transition:transform .5s ease, box-shadow .5s ease}
+    .demo-shell:hover{transform:perspective(1400px) rotateY(-2deg) rotateX(1deg) translateY(-4px);box-shadow:0 40px 120px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.06) inset}
+    .demo-shell-bar{height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 18px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+    .demo-shell-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .demo-shell-title{margin-left:10px;font-size:13px;color:rgba(245,241,235,.62);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .demo-shell-right{display:flex;align-items:center;gap:10px}
+    .demo-live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,241,235,.62);padding:7px 10px;border-radius:999px;background:rgba(125,223,154,.08);border:1px solid rgba(125,223,154,.16)}
+    .demo-live-dot{width:7px;height:7px;border-radius:50%;background:#7ddf9a;box-shadow:0 0 0 5px rgba(125,223,154,.12);animation:livePulse 1.8s ease-in-out infinite}
+    @keyframes livePulse{0%,100%{box-shadow:0 0 0 5px rgba(125,223,154,.12)}50%{box-shadow:0 0 0 9px rgba(125,223,154,.06)}}
+    .demo-stage{position:relative;min-height:360px;background:#100f0e}
+    .demo-screen{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateY(10px) scale(.99);pointer-events:none;transition:opacity .45s ease, transform .45s ease}
+    .demo-screen.is-active{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+    .screen-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:4px}
+    .screen-k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,241,235,.42)}
+    .screen-pill{padding:7px 12px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(245,241,235,.74)}
+    .screen-pill.amber{background:rgba(242,192,106,.1);border-color:rgba(242,192,106,.22);color:#ffdca0}
+    .screen-pill.green{background:rgba(125,223,154,.1);border-color:rgba(125,223,154,.22);color:#bcefcf}
+    .email-ui,.work-ui,.draft-ui,.approve-ui{border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035)}
+    .email-ui{padding:20px}
+    .email-ui-row{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+    .email-ui-row:last-of-type{border-bottom:0}
+    .ui-label{width:64px;flex:0 0 auto;color:rgba(245,241,235,.42);font-weight:500}
+    .ui-val{color:rgba(245,241,235,.76)}
+    .ui-val.strong{color:rgba(245,241,235,.94);font-weight:500}
+    .email-ui-body{margin-top:16px;padding:18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:17px;line-height:1.75;color:rgba(245,241,235,.86);font-family:'Instrument Serif',Georgia,serif}
+    .screen-action{margin-top:auto;padding-top:6px}
+    .action-chip{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(242,192,106,.08);border:1px solid rgba(242,192,106,.18);color:#f6d89a;font-size:13px;font-weight:600}
+    .action-chip:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(242,192,106,.1);animation:livePulse 1.4s ease-in-out infinite}
+    .work-ui{padding:10px 18px}
+    .work-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px;line-height:1.6;color:rgba(245,241,235,.78)}
+    .work-row:last-child{border-bottom:0}
+    .work-ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(125,223,154,.12);color:#7ddf9a;font-size:12px;flex:0 0 auto;margin-top:1px}
+    .work-row.active .work-ic{background:rgba(242,192,106,.12);color:var(--accent)}
+    .work-ic.spin{position:relative;color:transparent}
+    .work-ic.spin:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;border:2px solid rgba(242,192,106,.22);border-top-color:var(--accent);animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .draft-ui{padding:18px 20px}
+    .draft-k{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,241,235,.42);margin-bottom:10px}
+    .draft-line{font-size:17px;line-height:1.75;color:rgba(245,241,235,.86);font-family:'Instrument Serif',Georgia,serif}
+    .approve-ui{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(125,223,154,.06);border-color:rgba(125,223,154,.18)}
+    .approve-ui-copy strong{display:block;font-size:20px;color:#e9f8ee;letter-spacing:-.01em}
+    .approve-ui-copy span{display:block;margin-top:6px;font-size:14px;line-height:1.7;color:rgba(233,248,238,.68);max-width:340px}
+    .approve-ui-btn{padding:14px 22px;border-radius:12px;background:#eef8f1;color:#112117;font-size:15px;font-weight:800;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;white-space:nowrap;position:relative;z-index:2}
+    .approve-ui-btn:hover{transform:translateY(-1px);background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+    .approve-ui-btn:active{transform:translateY(0)}
+    .approve-ui-btn.clicked{background:#cfead8}
+    .work-ui.compact .work-row{padding:11px 0;font-size:14px}
+    .demo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+    .demo-step{display:flex;align-items:center;gap:12px;padding:16px 18px;text-align:left;color:rgba(245,241,235,.55);font-size:14px;font-weight:600;border-right:1px solid rgba(255,255,255,.06);transition:background .2s ease,color .2s ease;min-width:0}
+    .demo-step:last-child{border-right:0}
+    .demo-step:hover{background:rgba(255,255,255,.04);color:rgba(245,241,235,.85)}
+    .demo-step .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:700;color:rgba(245,241,235,.55);flex:0 0 auto}
+    .demo-step.is-active{color:#f5f1eb;background:rgba(242,192,106,.06)}
+    .demo-step.is-active .n{background:rgba(242,192,106,.14);border-color:rgba(242,192,106,.26);color:var(--accent)}
+    .demo-caption{margin:14px 4px 0;font-size:13px;line-height:1.7;color:rgba(245,241,235,.48)}
+    .hero-demo .demo-caption{max-width:640px}
+
+    /* Fake cursor to show "actual clicking" in the hero demo */
+    .demo-cursor{position:absolute;right:12%;bottom:18%;width:28px;height:28px;z-index:6;pointer-events:none;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));transition:transform .55s cubic-bezier(.2,.8,.2,1), opacity .25s ease}
+    .demo-cursor svg{width:100%;height:100%;display:block}
+    .demo-cursor.show{opacity:1}
+    .demo-cursor.click{transform:scale(.88) translateY(2px)}
+    .click-ring{position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid rgba(242,192,106,.75);pointer-events:none;z-index:5;opacity:0;transform:scale(.4)}
+    .click-ring.fire{animation:clickRing .7s ease-out forwards}
+    @keyframes clickRing{0%{opacity:.9;transform:scale(.35)}100%{opacity:0;transform:scale(1.9)}}
+    @media (max-width: 640px){.demo-cursor,.click-ring{display:none !important}}
+    @media (prefers-reduced-motion: reduce){.demo-cursor,.click-ring{display:none !important}.hero-world .orbit{animation:none}.demo-screen,.work-video,.demo-shell,.work-card,.step{transition:none !important}}
+
+    /* Work showcase */
+    .work-showcase{display:flex;flex-direction:column;gap:22px}
+    .work-tabs{display:flex;gap:10px;flex-wrap:wrap}
+    .work-tab{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:rgba(245,241,235,.68);font-size:14px;font-weight:600;transition:all .2s ease}
+    .work-tab:hover{background:rgba(255,255,255,.06);color:#f5f1eb;transform:translateY(-1px)}
+    .work-tab.is-active{background:rgba(242,192,106,.1);border-color:rgba(242,192,106,.24);color:#f7e2b0;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+    .work-tab-n{font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(242,192,106,.78)}
+    .work-panel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:28px;align-items:stretch}
+    .work-copy{padding:10px 0}
+    .work-copy-item{display:none}
+    .work-copy-item.is-active{display:block}
+    .work-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,192,106,.78);margin-bottom:16px}
+    .work-copy h3{margin:0;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.08;letter-spacing:-.04em;font-weight:600;max-width:560px;text-wrap:balance}
+    .work-copy p{margin:20px 0 0;font-size:17px;line-height:1.8;color:var(--muted);max-width:520px}
+    .work-points{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+    .work-points li{display:flex;align-items:flex-start;gap:14px;font-size:15px;line-height:1.7;color:rgba(245,241,235,.8)}
+    .work-points .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(125,223,154,.12);color:#7ddf9a;font-size:12px;flex:0 0 auto;margin-top:1px}
+    .work-visual{min-width:0}
+    .work-video-frame{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#100f0e;box-shadow:0 30px 100px rgba(0,0,0,.45)}
+    .work-video-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035)}
+    .work-video-bar .left{display:flex;align-items:center;gap:10px;min-width:0}
+    .work-video-bar .label{margin-left:8px;font-size:13px;color:rgba(245,241,235,.66);font-weight:500}
+    .work-video-bar .tag{font-size:11px;color:rgba(245,241,235,.52);padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);white-space:nowrap}
+    .work-video-stage{position:relative;aspect-ratio:16/9;background:#000}
+    .work-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+    .work-video.is-active{opacity:1;z-index:1}
+    .work-caption{margin:16px 4px 0;font-size:14px;line-height:1.75;color:rgba(245,241,235,.58);max-width:760px}
+
     .trust{padding:28px 0;border-bottom:1px solid rgba(255,255,255,.06);background:#0e0d0c}
     .trust-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
     .trust-label{font-size:13px;color:rgba(245,241,235,.5)}
@@ -100,7 +204,8 @@
     .approve strong{font-size:14px;color:#d9f5e2}.approve span{font-size:12px;color:rgba(217,245,226,.65);display:block;margin-top:3px}
     .approve-btn{padding:10px 16px;border-radius:10px;background:#eaf6ee;color:#102016;font-size:13px;font-weight:700}
     .feature-side{padding:28px;display:flex;flex-direction:column;gap:18px}
-    .side-card{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .side-card{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:transform .2s ease, color .2s ease}
+    .side-card:hover{transform:translateX(2px)}
     .side-card:last-child{border-bottom:0;padding-bottom:0}.side-card:first-of-type{padding-top:0}
     .side-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--accent);margin-bottom:16px}
     .side-card h3{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:600}
@@ -117,7 +222,8 @@
     .demo-video video{width:100%;height:100%;object-fit:cover}
     .demo-caption{padding:18px 20px;border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);font-size:14px;line-height:1.7;color:rgba(245,241,235,.62)}
     .work-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-    .work-card{padding:28px;min-height:280px;display:flex;flex-direction:column}
+    .work-card{padding:28px;min-height:280px;display:flex;flex-direction:column;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+    .work-card:hover{transform:translateY(-4px);border-color:rgba(242,192,106,.2);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03))}
     .work-num{font-size:12px;font-weight:700;letter-spacing:.14em;color:rgba(242,192,106,.72);margin-bottom:24px}
     .work-card h3{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.03em;font-weight:600}
     .work-card p{margin:14px 0 0;font-size:15px;line-height:1.75;color:var(--muted)}
@@ -127,7 +233,7 @@
     .logo-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
     .logo-chip{padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);font-size:14px;color:rgba(245,241,235,.68)}
     .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-    .step{padding:28px}.step-num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(242,192,106,.1);border:1px solid rgba(242,192,106,.2);color:var(--accent);font-size:13px;font-weight:700;margin-bottom:24px}
+    .step{padding:28px;transition:transform .22s ease,border-color .22s ease}.step:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.16)} .step-num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(242,192,106,.1);border:1px solid rgba(242,192,106,.2);color:var(--accent);font-size:13px;font-weight:700;margin-bottom:24px}
     .step h3{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.03em;font-weight:600}
     .step p{margin:14px 0 0;font-size:15px;line-height:1.75;color:var(--muted)}
     .founder-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
@@ -167,9 +273,52 @@
     .footer-col a,.footer-col span{display:block;font-size:14px;color:rgba(245,241,235,.72);margin-bottom:10px}
     .footer-col a:hover{color:var(--text)}
     .footer-bottom{margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(245,241,235,.4)}
-    @media (max-width:1120px){.work-grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid,.demo-layout,.founder-layout,.cta-box{grid-template-columns:1fr}.demo-note{justify-self:start}}
-    @media (max-width:860px){.nav-links,.nav-cta .nav-phone{display:none}.menu-toggle{display:inline-flex}.nav.open .nav-links{display:flex;flex-direction:column;align-items:flex-start;gap:16px;position:absolute;top:calc(100% + 1px);left:0;right:0;padding:20px 24px 28px;background:rgba(11,10,9,.96);border-bottom:1px solid rgba(255,255,255,.08)}.nav.open .nav-cta .nav-phone{display:inline-block}.nav.open .nav-cta{position:absolute;top:calc(100% + 150px);left:24px;right:24px}.hero{min-height:auto;padding:132px 0 56px}.hero-bottom{grid-template-columns:1fr}.mock-body{grid-template-columns:1fr}.mock-pane+.mock-pane{border-left:0;border-top:1px solid rgba(255,255,255,.08)}.footer-inner{grid-template-columns:1fr}}
-    @media (max-width:640px){.container{width:min(calc(100% - 40px),var(--max))}.section{padding:78px 0}.hero h1{font-size:clamp(2.5rem,11vw,4.2rem)}.hero-actions{flex-direction:column;align-items:flex-start}.hero-actions .pill{width:100%}.work-grid,.steps{grid-template-columns:1fr}.feature-visual{min-height:auto}.founder-photo{min-height:420px}.founder-copy,.cta-box{padding:28px}.faq-q{font-size:18px}.scroll-cue{display:none}}
+    @media (max-width:1120px){
+      .alven-hero .hero-layout{grid-template-columns:1fr;gap:28px}
+      .alven-hero .hero-content{max-width:760px}
+      .hero-demo{max-width:100%;justify-self:stretch}
+      .demo-shell{transform:none}
+      .demo-shell:hover{transform:translateY(-2px)}
+      .work-panel{grid-template-columns:1fr;gap:22px}
+      .work-copy{padding:0}
+      .work-grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .feature-grid,.demo-layout,.founder-layout,.cta-box{grid-template-columns:1fr}
+      .demo-note{justify-self:start}
+    }
+    @media (max-width:860px){
+      .nav-links,.nav-cta .nav-phone{display:none}
+      .menu-toggle{display:inline-flex}
+      .nav.open .nav-links{display:flex;flex-direction:column;align-items:flex-start;gap:16px;position:absolute;top:calc(100% + 1px);left:0;right:0;padding:20px 24px 28px;background:rgba(11,10,9,.96);border-bottom:1px solid rgba(255,255,255,.08)}
+      .nav.open .nav-cta .nav-phone{display:none}
+      .hero{min-height:auto;padding:124px 0 48px}
+      .hero-bottom{grid-template-columns:1fr;gap:24px}
+      .demo-stage{min-height:400px}
+      .demo-steps{grid-template-columns:1fr}
+      .demo-step{border-right:0;border-bottom:1px solid rgba(255,255,255,.06)}
+      .demo-step:last-child{border-bottom:0}
+      .mock-body{grid-template-columns:1fr}
+      .mock-pane+.mock-pane{border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+      .work-grid,.steps{grid-template-columns:1fr}
+      .scroll-cue{display:none}
+    }
+    @media (max-width:640px){
+      .container{width:min(calc(100% - 40px),var(--max))}
+      .section{padding:78px 0}
+      .hero h1{font-size:clamp(2.5rem,11vw,4.2rem)}
+      .work-grid,.steps{grid-template-columns:1fr}
+      .hero-actions{flex-direction:column;align-items:flex-start}
+      .hero-actions .pill{width:100%;max-width:320px}
+      .demo-shell-bar{flex-direction:column;align-items:flex-start;min-height:52px;height:auto;padding:12px 16px}
+      .demo-shell-right{width:100%}
+      .demo-stage{min-height:430px}
+      .demo-screen{padding:20px}
+      .approve-ui{flex-direction:column;align-items:flex-start}
+      .approve-ui-btn{width:100%}
+      .work-tab{padding:12px 16px;font-size:13px}
+      .approve{flex-direction:column;align-items:flex-start}
+      .founder-photo{min-height:360px}
+      .footer-bottom{flex-direction:column;align-items:flex-start}
+    }
   </style>
 </head>
 <body>
@@ -197,10 +346,10 @@
   </header>
 
   <main id="top">
-    <section class="hero" aria-label="Hero">
+    <section class="hero alven-hero" aria-label="Hero">
       <div class="hero-media" aria-hidden="true">
         <video autoplay muted loop playsinline preload="metadata" poster="videos/hero-poster.jpg">
-          <source src="videos/hero.mp4" type="video/mp4" />
+          <source src="videos/weld-demo-alven-paced.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
@@ -212,27 +361,86 @@
         <span class="orbit"></span>
         <span class="glow"></span>
       </div>
-      <div class="container hero-content">
-        <div class="eyebrow">Built for Indianapolis businesses that keep work moving</div>
-        <h1>Automate the desk work that <span class="serif">slows everything down.</span></h1>
-        <p class="hero-sub">Weld connects the tools Indianapolis businesses already use, handles the repetitive follow-ups and updates, and keeps a real person in control before anything important goes out.</p>
-        <div class="hero-actions">
-          <a class="pill" href="tel:+13178839690"><span class="dot" aria-hidden="true"></span>Call (317) 883-9690</a>
-          <a class="pill ghost" href="book/">Book an appointment</a>
-        </div>
-        <div class="hero-note">Or <a href="book/">book an appointment</a> &middot; serving Indianapolis businesses</div>
-
-        <div class="hero-bottom">
-          <div class="hero-proof">
-            <div class="hero-proof-label">The point</div>
-            <p>Less retyping. Fewer missed follow-ups. The same team, with the busywork off their plate.</p>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="eyebrow">Built for Indianapolis businesses</div>
+          <h1>The work behind the work, <span class="serif">handled.</span></h1>
+          <p class="hero-sub">Weld connects the tools you already use, handles the repetitive follow-ups and updates, and keeps a real person in control before anything important goes out.</p>
+          <div class="hero-actions">
+            <a class="pill" href="tel:+13178839690"><span class="dot" aria-hidden="true"></span>Call (317) 883-9690</a>
+            <a class="pill ghost" href="book/">Book an appointment</a>
           </div>
-          <div class="hero-pills" aria-label="Examples">
-            <span class="mini-pill">Order &amp; request intake</span>
-            <span class="mini-pill">Follow-ups &amp; check-ins</span>
+          <div class="hero-note">Or <a href="book/">book an appointment</a> &middot; serving Indianapolis businesses</div>
+          <div class="hero-proof-row" aria-label="Examples">
+            <span class="mini-pill">Request intake</span>
+            <span class="mini-pill">Follow-ups</span>
             <span class="mini-pill">Status updates</span>
-            <span class="mini-pill">Paperwork &amp; handoffs</span>
+            <span class="mini-pill">Paperwork</span>
           </div>
+        </div>
+
+        <div class="hero-demo" aria-label="Weld demo">
+          <div class="demo-shell">
+            <div class="demo-cursor" id="demoCursor" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5 3.2L17.8 12.1L11 13.1L8.2 19.6L5.5 3.2Z" fill="#F5F1EB" stroke="#141210" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="click-ring" id="demoClickRing" aria-hidden="true"></div>
+            <div class="demo-shell-bar">
+              <div class="demo-shell-left">
+                <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+                <span class="demo-shell-title">How a request moves through Weld</span>
+              </div>
+              <div class="demo-shell-right">
+                <span class="demo-live"><span class="demo-live-dot"></span>Live demo</span>
+              </div>
+            </div>
+            <div class="demo-stage" id="demoStage">
+              <div class="demo-screen is-active" data-demo-screen="0">
+                <div class="screen-top"><span class="screen-k">Inbox</span><span class="screen-pill amber">New request</span></div>
+                <div class="email-ui">
+                  <div class="email-ui-row"><span class="ui-label">From</span><span class="ui-val">customer@email.com</span></div>
+                  <div class="email-ui-row"><span class="ui-label">Subject</span><span class="ui-val strong">Need an update on this order</span></div>
+                  <div class="email-ui-body">"Hey - can you confirm the details and send the update today? Let me know when it's ready."</div>
+                </div>
+                <div class="screen-action"><span class="action-chip">Weld is reading the request…</span></div>
+              </div>
+
+              <div class="demo-screen" data-demo-screen="1">
+                <div class="screen-top"><span class="screen-k">Weld desk</span><span class="screen-pill">Handling it</span></div>
+                <div class="work-ui">
+                  <div class="work-row done"><span class="work-ic">&#10003;</span><span>Details pulled from the message</span></div>
+                  <div class="work-row done"><span class="work-ic">&#10003;</span><span>Checked against the usual info</span></div>
+                  <div class="work-row active"><span class="work-ic spin"></span><span>Drafting the update and next step…</span></div>
+                </div>
+                <div class="draft-ui">
+                  <div class="draft-k">Draft reply</div>
+                  <div class="draft-line">"Got it - I’ve confirmed the details. I’ll send the update now and log the next step."</div>
+                </div>
+              </div>
+
+              <div class="demo-screen" data-demo-screen="2">
+                <div class="screen-top"><span class="screen-k">Ready to go</span><span class="screen-pill green">You approve</span></div>
+                <div class="approve-ui">
+                  <div class="approve-ui-copy">
+                    <strong>Update ready to send</strong>
+                    <span>Weld handled the busywork. A real person decides what goes out.</span>
+                  </div>
+                  <button class="approve-ui-btn" type="button" id="demoApproveBtn">Approve</button>
+                </div>
+                <div class="work-ui compact">
+                  <div class="work-row done"><span class="work-ic">&#10003;</span><span>Message drafted</span></div>
+                  <div class="work-row done"><span class="work-ic">&#10003;</span><span>Next step logged</span></div>
+                  <div class="work-row done"><span class="work-ic">&#10003;</span><span>Nothing sent without you</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-steps" aria-label="Demo steps">
+              <button class="demo-step is-active" type="button" data-demo-step="0"><span class="n">1</span><span>Request comes in</span></button>
+              <button class="demo-step" type="button" data-demo-step="1"><span class="n">2</span><span>Weld handles it</span></button>
+              <button class="demo-step" type="button" data-demo-step="2"><span class="n">3</span><span>You approve</span></button>
+            </div>
+          </div>
+          <p class="demo-caption">Same pattern every time: read the request, do the busywork, then a person approves.</p>
         </div>
       </div>
       <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
@@ -249,7 +457,6 @@
         </div>
       </div>
     </div>
-
     <section class="section" id="why">
       <div class="container">
         <div class="feature-grid">
@@ -287,7 +494,7 @@
                   <div class="check"><div class="check-ic">&#10003;</div><p>Update drafted and ready to send</p></div>
                   <div class="approve">
                     <div><strong>Ready for your approval</strong><span>A person decides what goes out.</span></div>
-                    <div class="approve-btn">Approve</div>
+                    <button class="approve-btn" type="button" id="mockApproveBtn">Approve</button>
                   </div>
                 </div>
               </div>
@@ -324,29 +531,74 @@
 
     <section class="section" id="work" style="padding-top: 72px;">
       <div class="container">
-        <div class="demo-layout">
-          <div class="section-head">
-            <div class="eyebrow">See it work</div>
-            <h2>How a request moves <span class="serif">through your desk.</span></h2>
-            <p>The message comes in. Weld reads it, does the busywork, and lines up the next step. Your team checks it and approves.</p>
-          </div>
-          <p class="demo-note">Same pattern every time: read the request, handle the typing and follow-up, then hand it to a real person for the final call. That’s how the work gets faster without getting sloppy.</p>
+        <div class="section-head">
+          <div class="eyebrow">See it work</div>
+          <h2>One pattern. <span class="serif">Every desk.</span></h2>
+          <p>Read the request. Do the busywork. Hand it to a real person for the final call. Same pattern, built around the way your team already works.</p>
         </div>
 
-        <div class="demo-frame">
-          <div class="demo-frame-bar">
-            <div class="left">
-              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-              <span class="label">A request handled by Weld</span>
+        <div class="work-showcase">
+          <div class="work-tabs" role="tablist" aria-label="Workflow demos">
+            <button class="work-tab is-active" type="button" role="tab" aria-selected="true" data-work-tab="0"><span class="work-tab-n">01</span><span class="work-tab-t">Request intake</span></button>
+            <button class="work-tab" type="button" role="tab" aria-selected="false" data-work-tab="1"><span class="work-tab-n">02</span><span class="work-tab-t">Follow-ups</span></button>
+            <button class="work-tab" type="button" role="tab" aria-selected="false" data-work-tab="2"><span class="work-tab-n">03</span><span class="work-tab-t">Handoffs</span></button>
+          </div>
+
+          <div class="work-panel">
+            <div class="work-copy">
+              <div class="work-copy-item is-active" data-work-copy="0">
+                <div class="work-k">Order / request intake</div>
+                <h3>A request comes in. Weld gets it ready.</h3>
+                <p>A customer emails a request like they always do. Weld reads it, pulls the details, checks what matters, and lines it up for your team to approve.</p>
+                <ul class="work-points">
+                  <li><span class="ic">&#10003;</span><span>Details pulled from the message</span></li>
+                  <li><span class="ic">&#10003;</span><span>Checked against the usual info</span></li>
+                  <li><span class="ic">&#10003;</span><span>Ready for a person to approve</span></li>
+                </ul>
+              </div>
+              <div class="work-copy-item" data-work-copy="1">
+                <div class="work-k">Follow-ups</div>
+                <h3>Nothing slips through the cracks.</h3>
+                <p>The check-ins nobody has time for get handled. Weld keeps track of what’s waiting and drafts the follow-up so the work keeps moving.</p>
+                <ul class="work-points">
+                  <li><span class="ic">&#10003;</span><span>Waiting items tracked</span></li>
+                  <li><span class="ic">&#10003;</span><span>Follow-up drafted in your voice</span></li>
+                  <li><span class="ic">&#10003;</span><span>You approve before it goes out</span></li>
+                </ul>
+              </div>
+              <div class="work-copy-item" data-work-copy="2">
+                <div class="work-k">Updates &amp; handoffs</div>
+                <h3>The right people know what’s next.</h3>
+                <p>When something changes, Weld drafts the update and moves the handoff forward — so your team isn’t chasing status across inboxes and spreadsheets.</p>
+                <ul class="work-points">
+                  <li><span class="ic">&#10003;</span><span>Status pulled together</span></li>
+                  <li><span class="ic">&#10003;</span><span>Update drafted for the team</span></li>
+                  <li><span class="ic">&#10003;</span><span>Clear next step, every time</span></li>
+                </ul>
+              </div>
             </div>
-            <span class="tag">Sample workflow</span>
+
+            <div class="work-visual">
+              <div class="work-video-frame">
+                <div class="work-video-bar">
+                  <div class="left"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="label" id="workVideoLabel">Request intake</span></div>
+                  <span class="tag">Example</span>
+                </div>
+                <div class="work-video-stage">
+                  <video class="work-video is-active" data-work-video="0" autoplay muted loop playsinline preload="metadata" poster="videos/demo-poster.jpg">
+                    <source src="videos/demos/order.mp4" type="video/mp4" />
+                  </video>
+                  <video class="work-video" data-work-video="1" muted loop playsinline preload="metadata" poster="videos/demo-poster.jpg">
+                    <source src="videos/demos/dispatch.mp4" type="video/mp4" />
+                  </video>
+                  <video class="work-video" data-work-video="2" muted loop playsinline preload="metadata" poster="videos/demo-poster.jpg">
+                    <source src="videos/demos/quote.mp4" type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+              <p class="work-caption" id="workCaption">The request comes in, the details are handled, and a person approves before anything goes out.</p>
+            </div>
           </div>
-          <div class="demo-video">
-            <video controls playsinline preload="metadata" poster="videos/demo-poster.jpg">
-              <source src="videos/demo.mp4?v=alven2" type="video/mp4" />
-            </video>
-          </div>
-          <div class="demo-caption">A sample desk workflow: the request comes in, the details are handled, and a person approves before anything goes out.</div>
         </div>
       </div>
     </section>
@@ -495,7 +747,7 @@
               <span>How do we start?</span>
               <span class="faq-ic">+</span>
             </button>
-            <div class="faq-a"><div class="faq-a-inner">With one desk. We do a quick call, watch the workflow for 20&ndash;30 minutes, then give you a clear plan and price for what to automate first.</div></div>
+            <div class="faq-a"><div class="faq-a-inner">With one desk. We do a quick call, watch the workflow for 20&ndash;30 minutes, then give you a clear plan and price for the first thing worth handing off.</div></div>
           </div>
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">
@@ -591,6 +843,158 @@
         }
       });
     });
+
+    // Hero interactive demo (Peekgentic-style flow, Alven-style auto pacing + actual clicking)
+    (function(){
+      const steps = Array.from(document.querySelectorAll('[data-demo-step]'));
+      const screens = Array.from(document.querySelectorAll('[data-demo-screen]'));
+      const approve = document.getElementById('demoApproveBtn');
+      const cursor = document.getElementById('demoCursor');
+      const ring = document.getElementById('demoClickRing');
+      const stage = document.getElementById('demoStage');
+      const shell = document.querySelector('.demo-shell');
+      if (!steps.length || !screens.length) return;
+      let idx = 0;
+      let timer = null;
+      let clickTimer = null;
+      const durations = [2600, 2600, 3400];
+
+      function placeCursorForStep(i){
+        if (!cursor || !shell) return;
+        const shellRect = shell.getBoundingClientRect();
+        let target = null;
+        if (i === 0) target = steps[1];
+        if (i === 1) target = steps[2];
+        if (i === 2) target = approve;
+        if (!target) { cursor.classList.remove('show'); return; }
+        const r = target.getBoundingClientRect();
+        const x = (r.left - shellRect.left) + Math.min(r.width * 0.62, r.width - 10);
+        const y = (r.top - shellRect.top) + Math.min(r.height * 0.55, r.height - 8);
+        cursor.classList.add('show');
+        cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        cursor.style.left = '0px';
+        cursor.style.top = '0px';
+        cursor.style.right = 'auto';
+        cursor.style.bottom = 'auto';
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => {
+          cursor.classList.add('click');
+          if (ring) {
+            ring.style.left = (x + 2) + 'px';
+            ring.style.top = (y + 2) + 'px';
+            ring.classList.remove('fire');
+            void ring.offsetWidth;
+            ring.classList.add('fire');
+          }
+          setTimeout(() => {
+            cursor.classList.remove('click');
+            if (i === 2 && approve) {
+              approve.classList.add('clicked');
+              approve.textContent = 'Approved';
+              setTimeout(() => { approve.classList.remove('clicked'); approve.textContent = 'Approve'; }, 800);
+            }
+          }, 160);
+        }, Math.max(350, (durations[i] || 2600) - 900));
+      }
+
+      function render(i, manual){
+        idx = (i + screens.length) % screens.length;
+        steps.forEach((s, n) => {
+          const on = n === idx;
+          s.classList.toggle('is-active', on);
+          s.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        screens.forEach((s, n) => s.classList.toggle('is-active', n === idx));
+        placeCursorForStep(idx);
+        if (manual) restart();
+      }
+      function next(){ render((idx + 1) % screens.length, false); }
+      function restart(){
+        clearInterval(timer);
+        timer = setInterval(next, durations[idx] || 2800);
+      }
+      steps.forEach((btn, i) => btn.addEventListener('click', () => render(i, true)));
+      if (approve) {
+        approve.addEventListener('click', () => {
+          approve.classList.add('clicked');
+          approve.textContent = 'Approved';
+          clearInterval(timer);
+          setTimeout(() => {
+            approve.classList.remove('clicked');
+            approve.textContent = 'Approve';
+            render(0, true);
+          }, 900);
+        });
+      }
+      // auto-advance when visible
+      let started = false;
+      const start = () => { if (started) return; started = true; render(0, false); restart(); };
+      const stop = () => { clearInterval(timer); clearTimeout(clickTimer); started = false; };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting) { start(); } else { stop(); } });
+        }, { threshold: 0.25 });
+        /* shell already declared above */
+        if (shell) io.observe(shell); else start();
+      } else { start(); }
+      window.addEventListener('resize', () => placeCursorForStep(idx));
+    })();
+
+    // Work showcase tabs + autoplay videos (Peekgentic demo section feel)
+    (function(){
+      const tabs = Array.from(document.querySelectorAll('[data-work-tab]'));
+      const copies = Array.from(document.querySelectorAll('[data-work-copy]'));
+      const videos = Array.from(document.querySelectorAll('[data-work-video]'));
+      const label = document.getElementById('workVideoLabel');
+      const caption = document.getElementById('workCaption');
+      if (!tabs.length) return;
+      const labels = ['Request intake', 'Follow-ups', 'Handoffs'];
+      const captions = [
+        'A request comes in, the details are handled, and a person approves before anything goes out.',
+        'Weld keeps track of what’s waiting and drafts the follow-up so nothing slips.',
+        'When something changes, Weld drafts the update so the right people know what’s next.'
+      ];
+      function show(i){
+        tabs.forEach((t, n) => { const on=n===i; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on?'true':'false'); });
+        copies.forEach((c, n) => c.classList.toggle('is-active', n===i));
+        videos.forEach((v, n) => {
+          const on = n===i;
+          v.classList.toggle('is-active', on);
+          if (on) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(()=>{}); }
+          else { try { v.pause(); v.currentTime = 0; } catch(e){} }
+        });
+        if (label) label.textContent = labels[i] || '';
+        if (caption) caption.textContent = captions[i] || caption.textContent;
+      }
+      tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+
+      // auto-rotate tabs when section is visible (Alven pacing)
+      let idx = 0, timer = null, started = false;
+      const start = () => { if(started) return; started = true; timer = setInterval(() => { idx = (idx+1)%tabs.length; show(idx); }, 5000); };
+      const stop = () => { clearInterval(timer); started = false; };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) start(); else stop(); }); }, {threshold:0.2});
+        const el = document.querySelector('.work-showcase');
+        if (el) io.observe(el); else start();
+      } else { start(); }
+      show(0);
+    })();
+
+    // make sure hero video autoplays
+    (function(){
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(()=>{}); });
+    })();
+
+    // Static mock approve button micro-interaction
+    (function(){
+      const b = document.getElementById('mockApproveBtn');
+      if (!b) return;
+      b.addEventListener('click', () => {
+        b.textContent = 'Approved';
+        b.style.background = '#cfead8';
+        setTimeout(() => { b.textContent = 'Approve'; b.style.background = ''; }, 1200);
+      });
+    })();
   </script>
 </body>
 </html>
