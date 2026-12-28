@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Call | Weld</title>
+  <meta name="description" content="Book a call with Weld. Tell us what's slowing your Indianapolis operation down and we'll map the first desk worth automating." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23110f0d'/%3E%3Ctext x='16' y='21' font-size='16' text-anchor='middle' fill='%23f2c06a' font-family='Georgia,serif'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0a09;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--text:#f5f1eb;--muted:rgba(245,241,235,.72);--soft:rgba(245,241,235,.54);--accent:#f2c06a;--max:1180px}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse 70% 50% at 20% 0%, rgba(242,192,106,.08), transparent 60%), #0b0a09;color:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(calc(100% - 48px),var(--max));margin:0 auto}
+    .nav{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:rgba(11,10,9,.72);backdrop-filter:blur(16px);z-index:20}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:inline-flex;align-items:center;gap:12px;font-weight:700}
+    .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,#2a2622,#141312);border:1px solid rgba(255,255,255,.12);color:var(--accent);font-family:'Instrument Serif',Georgia,serif;font-size:20px;font-style:italic}
+    .brand-name{font-size:18px;text-transform:lowercase}
+    .nav-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#f5f1eb;color:#141210;font-size:15px;font-weight:600;border:1px solid #f5f1eb;cursor:pointer}
+    .pill.ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.14)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,241,235,.66)}
+    .eyebrow::before{content:"";width:28px;height:1px;background:rgba(242,192,106,.8)}
+    .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;color:rgba(245,241,235,.84)}
+    .hero{padding:72px 0 34px}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:34px;align-items:start}
+    h1{margin:18px 0 0;font-size:clamp(2.4rem,5.8vw,4.8rem);line-height:.96;letter-spacing:-.055em;font-weight:600;max-width:760px;text-wrap:balance}
+    .lead{margin:24px 0 0;font-size:19px;line-height:1.75;color:var(--muted);max-width:640px}
+    .contact-card{margin-top:28px;padding:24px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+    .contact-card .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,241,235,.48);font-weight:700}
+    .contact-card .phone{display:inline-block;margin-top:10px;font-size:32px;letter-spacing:-.02em;font-weight:600}
+    .contact-card p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.75}
+    .points{margin-top:28px;display:grid;gap:14px}
+    .point{display:flex;gap:14px;align-items:flex-start;color:rgba(245,241,235,.8);font-size:15px;line-height:1.7}
+    .point .n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(242,192,106,.1);border:1px solid rgba(242,192,106,.2);color:var(--accent);font-size:12px;font-weight:700;flex:0 0 auto;margin-top:2px}
+    .form-wrap{padding:30px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 90px rgba(0,0,0,.35)}
+    .form-wrap h2{margin:0;font-size:28px;letter-spacing:-.03em;font-weight:600}
+    .form-wrap .sub{margin:10px 0 0;font-size:15px;line-height:1.75;color:var(--muted)}
+    form{margin-top:24px;display:grid;gap:16px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{display:block;font-size:13px;font-weight:600;color:rgba(245,241,235,.78);margin-bottom:8px}
+    input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .2s ease, background .2s ease}
+    input::placeholder,textarea::placeholder{color:rgba(245,241,235,.28)}
+    input:focus,select:focus,textarea:focus{border-color:rgba(242,192,106,.5);background:rgba(255,255,255,.06)}
+    select option{background:#141312;color:#f5f1eb}
+    textarea{min-height:140px;resize:vertical;line-height:1.7}
+    .help{margin-top:8px;font-size:12px;line-height:1.6;color:rgba(245,241,235,.46)}
+    .actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+    .note{font-size:13px;color:rgba(245,241,235,.52);line-height:1.7}
+    .success{display:none;margin-top:18px;padding:18px 18px;border-radius:16px;background:rgba(125,223,154,.08);border:1px solid rgba(125,223,154,.2);color:#d9f5e2;font-size:15px;line-height:1.7}
+    .success.show{display:block}
+    .alt{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:10px;align-items:flex-start;color:rgba(245,241,235,.62);font-size:14px;line-height:1.75}
+    .footer{padding:42px 0 56px;color:rgba(245,241,235,.42);font-size:13px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:24px}
+    @media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+    @media (max-width:640px){.container{width:min(calc(100% - 40px),var(--max))}.row{grid-template-columns:1fr}.form-wrap{padding:22px}.contact-card .phone{font-size:28px}.nav-actions .pill.ghost{display:none}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../" aria-label="Weld home">
+        <span class="mark">W</span>
+        <span class="brand-name">weld</span>
+      </a>
+      <div class="nav-actions">
+        <a class="pill ghost" href="tel:+13178839690">Call (317) 883-9690</a>
+        <a class="pill" href="../">Back to site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Book a call</div>
+        <h1>Tell us what’s slowing <span class="serif">your desk down.</span></h1>
+        <p class="lead">We’ll look at one workflow, tell you what’s worth automating, and give you a clear next step. Serving Indianapolis businesses — on-site or by video.</p>
+
+        <div class="contact-card">
+          <div class="k">Prefer to call?</div>
+          <a class="phone" href="tel:+13178839690">(317) 883-9690</a>
+          <p>Call and we’ll talk through the desk that’s eating the most time.</p>
+        </div>
+
+        <div class="points">
+          <div class="point"><span class="n">1</span><span><strong>Quick call.</strong> We learn what’s slowing things down and whether it’s a fit.</span></div>
+          <div class="point"><span class="n">2</span><span><strong>One desk.</strong> We watch the real workflow for 20–30 minutes.</span></div>
+          <div class="point"><span class="n">3</span><span><strong>Clear plan.</strong> You get what to automate first and what it costs — before anything is built.</span></div>
+        </div>
+      </div>
+
+      <div class="form-wrap">
+        <h2>Book an appointment</h2>
+        <p class="sub">Share a few details and we’ll be ready for the conversation. No pitch deck.</p>
+
+        <form id="bookForm">
+          <div class="row">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" autocomplete="name" required placeholder="Jane Smith" />
+            </div>
+            <div>
+              <label for="business">Business name</label>
+              <input id="business" name="business" autocomplete="organization" placeholder="Your company" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="(317) 555-0123" />
+            </div>
+            <div>
+              <label for="contact">Best way to reach you</label>
+              <select id="contact" name="contact">
+                <option value="Phone call">Phone call</option>
+                <option value="Text message">Text message</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="problem">What’s the problem you want to fix?</label>
+            <textarea id="problem" name="problem" required placeholder="Example: We retype orders from emails into our system, follow-ups slip through the cracks, and status updates take too long..."></textarea>
+            <div class="help">The more specific, the better. What comes in, where it gets stuck, and who handles it today.</div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="pill">Send &amp; book the call</button>
+            <span class="note">This opens your text app with the details pre-filled to (317) 883-9690.</span>
+          </div>
+
+          <div class="success" id="success" role="status" aria-live="polite">
+            Your message is ready. If your text app didn’t open, call <a href="tel:+13178839690" style="text-decoration:underline;">(317) 883-9690</a> and mention the details you entered.
+          </div>
+        </form>
+
+        <div class="alt">
+          <span>Prefer not to use the form?</span>
+          <span>Just call <a href="tel:+13178839690" style="text-decoration:underline;text-underline-offset:3px;">(317) 883-9690</a>.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Weld. Indianapolis, Indiana.</span>
+      <span><a href="../">Back to weld</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('bookForm');
+    const success = document.getElementById('success');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const business = document.getElementById('business').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const contact = document.getElementById('contact').value;
+      const problem = document.getElementById('problem').value.trim();
+
+      const body = [
+        'Hi Weld, I\\'d like to book an appointment.',
+        '',
+        'Name: ' + name,
+        'Business: ' + (business || '(not provided)'),
+        'Phone: ' + phone,
+        'Best way to reach me: ' + contact,
+        '',
+        'Problem / what we need help with:',
+        problem
+      ].join('\\n');
+
+      const sms = 'sms:+13178839690?&body=' + encodeURIComponent(body);
+      success.classList.add('show');
+      window.location.href = sms;
+    });
+  </script>
+</body>
+</html>
