@@ -186,6 +186,36 @@
     .work-video-stage{position:relative;aspect-ratio:16/9;background:#000}
     .work-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
     .work-video.is-active{opacity:1;z-index:1}
+
+    /* Big screen-dominant work showcase */
+    .work-section{padding-top:92px}
+    .work-head-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:34px}
+    .work-head-row .section-head{margin-bottom:0;max-width:980px}
+    .work-head-note{margin:0 0 8px;font-size:13px;color:rgba(245,241,235,.42);line-height:1.7;max-width:220px;text-align:right}
+    .work-showcase--big{gap:0}
+    .work-tabs--big{gap:0;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:28px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .work-tabs--big::-webkit-scrollbar{display:none}
+    .work-tabs--big .work-tab{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:18px 6px;margin-right:34px;font-size:16px;color:rgba(245,241,235,.52);box-shadow:none;white-space:nowrap;gap:14px}
+    .work-tabs--big .work-tab:hover{background:transparent;color:rgba(245,241,235,.86);transform:none}
+    .work-tabs--big .work-tab.is-active{background:transparent;color:#f5f1eb;border-bottom-color:var(--accent);box-shadow:none}
+    .work-tabs--big .work-tab-n{font-size:12px;color:rgba(242,192,106,.62)}
+    .work-tabs--big .work-tab.is-active .work-tab-n{color:var(--accent)}
+    .work-stage{display:flex;flex-direction:column;gap:0}
+    .work-visual--big{width:100%}
+    .work-video-frame--big{border-radius:28px;box-shadow:0 40px 120px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.04) inset}
+    .work-video-frame--big .work-video-bar{padding:16px 22px;min-height:56px}
+    .work-video-bar-right{display:flex;align-items:center;gap:10px}
+    .tag-live{display:inline-flex;align-items:center;gap:9px;color:rgba(245,241,235,.62) !important}
+    .tag-live-dot{width:7px;height:7px;border-radius:50%;background:#7ddf9a;box-shadow:0 0 0 5px rgba(125,223,154,.10);animation:livePulse 1.8s ease-in-out infinite;flex:0 0 auto}
+    .work-video-stage--big{aspect-ratio:16/8.8;min-height:560px}
+    .work-copy--big{padding:30px 4px 0}
+    .work-copy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px;align-items:start}
+    .work-copy-main .work-k{margin-bottom:14px}
+    .work-copy--big h3{font-size:clamp(2rem,4.2vw,3.6rem);max-width:760px;line-height:1.04}
+    .work-copy--big p{max-width:700px;font-size:18px;margin-top:18px}
+    .work-points--big{margin:8px 0 0;gap:16px}
+    .work-points--big li{font-size:16px}
+    .work-caption{margin:18px 4px 0;font-size:14px;line-height:1.75;color:rgba(245,241,235,.52);max-width:860px}
     .work-caption{margin:16px 4px 0;font-size:14px;line-height:1.75;color:rgba(245,241,235,.58);max-width:760px}
 
     .trust{padding:28px 0;border-bottom:1px solid rgba(255,255,255,.06);background:#0e0d0c}
@@ -245,6 +275,22 @@
     .work-card h3{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.03em;font-weight:600}
     .work-card p{margin:14px 0 0;font-size:15px;line-height:1.75;color:var(--muted)}
     .work-card .arrow{margin-top:auto;padding-top:24px;color:rgba(245,241,235,.35);font-size:22px}
+
+    /* Takeoff / what we take off your plate */
+    .takeoff-section{padding-top:96px}
+    .takeoff-head{max-width:900px}
+    .takeoff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .takeoff-card{padding:34px 32px 28px;display:flex;flex-direction:column;min-height:280px;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+    .takeoff-card:hover{transform:translateY(-4px);border-color:rgba(242,192,106,.2);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03))}
+    .takeoff-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(242,192,106,.08);border:1px solid rgba(242,192,106,.16);color:var(--accent);margin-bottom:28px}
+    .takeoff-card h3{margin:0;font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.12;letter-spacing:-.035em;font-weight:600;max-width:420px}
+    .takeoff-card p{margin:16px 0 0;font-size:16px;line-height:1.85;color:var(--muted);max-width:520px}
+    .takeoff-link{margin-top:auto;padding-top:26px;display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:rgba(245,241,235,.82);text-decoration:none;width:fit-content;border-bottom:1px solid rgba(242,192,106,.35);padding-bottom:4px;transition:color .2s ease,border-color .2s ease,gap .2s ease}
+    .takeoff-link:hover{color:#fff;border-color:rgba(242,192,106,.8);gap:14px}
+    .takeoff-bottom{margin-top:22px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+    .takeoff-bottom-copy{max-width:760px}
+    .takeoff-tools{margin:14px 0 0;font-size:18px;line-height:1.8;color:rgba(245,241,235,.84);letter-spacing:-.01em}
+    .takeoff-tools-note{margin:10px 0 0;font-size:15px;line-height:1.8;color:var(--muted);max-width:700px}
     .works-with{padding:34px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);background:#0e0d0c}
     .works-with .label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,241,235,.45);margin-bottom:18px;text-align:center}
     .logo-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
@@ -298,6 +344,10 @@
       .demo-shell:hover{transform:translateY(-2px)}
       .work-panel{grid-template-columns:1fr;gap:22px}
       .work-copy{padding:0}
+      .work-head-row{grid-template-columns:1fr;gap:10px;margin-bottom:24px}
+      .work-head-note{text-align:left;max-width:none;margin:0}
+      .work-copy-grid{grid-template-columns:1fr;gap:20px}
+      .work-video-stage--big{min-height:420px;aspect-ratio:16/9}
       .work-grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
       .feature-grid,.demo-layout,.founder-layout,.cta-box{grid-template-columns:1fr}
       .demo-note{justify-self:start}
@@ -388,11 +438,37 @@
     .cta-trust span{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:rgba(245,241,235,.62)}
     .cta-trust svg{color:var(--accent);flex:0 0 auto}
 
+    /* Stories / rolling out */
+    .stories-section{padding-top:96px;padding-bottom:96px;border-top:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,0) 40%)}
+    .stories-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:stretch}
+    .stories-copy{padding:10px 0;display:flex;flex-direction:column;justify-content:center}
+    .stories-copy h2{margin:14px 0 0;font-size:clamp(2.2rem,5.2vw,4.4rem);line-height:1.0;letter-spacing:-.05em;font-weight:600;max-width:760px;text-wrap:balance}
+    .stories-lead{margin:24px 0 0;font-size:19px;line-height:1.85;color:var(--muted);max-width:660px}
+    .stories-points{display:flex;flex-direction:column;gap:0;margin-top:28px;max-width:660px}
+    .stories-point{display:flex;gap:16px;padding:20px 0;border-top:1px solid rgba(255,255,255,.08)}
+    .stories-point-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(242,192,106,.08);border:1px solid rgba(242,192,106,.16);color:var(--accent);flex:0 0 auto}
+    .stories-point strong{display:block;font-size:17px;font-weight:600;color:#f5f1eb;margin-bottom:6px;letter-spacing:-.01em}
+    .stories-point p{margin:0;font-size:15px;line-height:1.8;color:var(--muted)}
+    .stories-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+    .stories-card{padding:34px;display:flex;flex-direction:column;justify-content:space-between;min-height:100%;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025))}
+    .stories-card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .stories-badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(242,192,106,.1);border:1px solid rgba(242,192,106,.2);color:#f6d89a;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .stories-badge.subtle{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:rgba(245,241,235,.62)}
+    .stories-card-body{margin-top:28px}
+    .stories-quote{margin:0;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.65;color:rgba(245,241,235,.86);font-family:'Instrument Serif',Georgia,serif;letter-spacing:-.01em;max-width:620px}
+    .stories-card-foot{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+    .stories-card-person strong{display:block;font-size:16px;font-weight:600;color:#f5f1eb}
+    .stories-card-person span{display:block;margin-top:4px;font-size:14px;color:rgba(245,241,235,.58)}
+    .stories-card-note{margin-top:28px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.75;color:rgba(245,241,235,.68)}
+    .stories-card-note-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(242,192,106,.1);flex:0 0 auto;margin-top:7px}
+
     /* responsive additions */
     @media (max-width: 1120px){
       .intro-layout{grid-template-columns:1fr;gap:28px}
       .roi-grid{grid-template-columns:1fr}
       .founder-layout--solo{grid-template-columns:1fr}
+      .takeoff-grid{grid-template-columns:1fr}
+      .stories-layout{grid-template-columns:1fr}
     }
     @media (max-width: 860px){
       .hero--cinematic{min-height:88svh;padding-bottom:48px}
@@ -406,7 +482,6 @@
     @media (max-width: 640px){
       .hero--cinematic{min-height:82svh; padding-bottom:52px}
       .hero-center{padding-top:0}
-      .hero--cinematic .hero-center{
       .hero-wordmark{font-size:clamp(2.2rem,11vw,4rem)}
       .hero-kicker{font-size:11px;letter-spacing:.22em}
       .intro-title{font-size:clamp(2rem,9vw,3.2rem)}
@@ -438,7 +513,7 @@
         <a href="#work">See it work</a>
         <a href="#services">What we handle</a>
         <a href="#how">How it works</a>
-        <a href="#founder">About</a>
+        <a href="#stories">Stories</a>
         <a href="#faq">Questions</a>
       </nav>
       <div class="nav-cta">
@@ -583,134 +658,34 @@
       </div>
       <p class="trust-note">Your system stays the system of record. Weld works around it.</p>
     </div>
-    <section class="section" id="why">
+    <section class="section work-section" id="work">
       <div class="container">
-        <div class="feature-grid">
-          <div class="panel feature-visual">
-            <div class="feature-visual-top">
-              <div>
-                <div class="eyebrow">How it feels</div>
-                <h3>The work gets handled. <span class="serif">You stay in charge.</span></h3>
-              </div>
-              <div class="feature-tag">Nothing goes out without you</div>
-            </div>
-            <div class="mock" aria-label="Example workflow preview">
-              <div class="mock-bar">
-                <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-                <span>New request &rarr; handled &rarr; ready for approval</span>
-              </div>
-              <div class="mock-body">
-                <div class="mock-pane">
-                  <div class="mock-k">Incoming request</div>
-                  <div class="email-card">
-                    <div class="email-line w60"></div>
-                    <div class="email-line w90"></div>
-                    <div class="email-line w75"></div>
-                    <div class="email-line w45"></div>
-                    <div class="field">
-                      <div class="field-label">Picked up by Weld</div>
-                      <div class="field-val">Details read, checked, and drafted for the next step.</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="mock-pane">
-                  <div class="mock-k">Your desk</div>
-                  <div class="check"><div class="check-ic">&#10003;</div><p>Details pulled from the message</p></div>
-                  <div class="check"><div class="check-ic">&#10003;</div><p>Checked against the usual info</p></div>
-                  <div class="check"><div class="check-ic">&#10003;</div><p>Update drafted and ready to send</p></div>
-                  <div class="approve">
-                    <div><strong>Ready for your approval</strong><span>A person decides what goes out.</span></div>
-                    <button class="approve-btn" type="button" id="mockApproveBtn">Approve</button>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="work-head-row">
+          <div class="section-head work-head">
+            <div class="eyebrow">See it work</div>
+            <h2>How a request moves <span class="serif">through your office.</span></h2>
+            <p>Weld reads the request, does the desk work, and a person on your team approves before anything goes out. Same pattern on every desk.</p>
           </div>
-
-          <div class="panel feature-side">
-            <div class="eyebrow">Why Weld</div>
-            <div class="side-card">
-              <div class="side-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </div>
-              <h3>You approve</h3>
-              <p>Nothing important is sent, entered, or ordered until someone on your team says so.</p>
-            </div>
-            <div class="side-card">
-              <div class="side-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              </div>
-              <h3>Built around your desk</h3>
-              <p>We work around the inbox, spreadsheets, and systems you already use. Nothing to rip out and replace.</p>
-            </div>
-            <div class="side-card">
-              <div class="side-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/></svg>
-              </div>
-              <h3>One desk at a time</h3>
-              <p>We start with the work that eats the most time, make it solid, then add the next thing when it pays off.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="work" style="padding-top: 72px;">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">See it work</div>
-          <h2>One pattern. <span class="serif">Every desk.</span></h2>
-          <p>Read the request. Do the busywork. Hand it to a real person for the final call. Same pattern, built around the way your team already works.</p>
+          <p class="work-head-note">Example workflows. No real customer data.</p>
         </div>
 
-        <div class="work-showcase">
-          <div class="work-tabs" role="tablist" aria-label="Workflow demos">
+        <div class="work-showcase work-showcase--big">
+          <div class="work-tabs work-tabs--big" role="tablist" aria-label="Workflow demos">
             <button class="work-tab is-active" type="button" role="tab" aria-selected="true" data-work-tab="0"><span class="work-tab-n">01</span><span class="work-tab-t">Request intake</span></button>
             <button class="work-tab" type="button" role="tab" aria-selected="false" data-work-tab="1"><span class="work-tab-n">02</span><span class="work-tab-t">Follow-ups</span></button>
-            <button class="work-tab" type="button" role="tab" aria-selected="false" data-work-tab="2"><span class="work-tab-n">03</span><span class="work-tab-t">Handoffs</span></button>
+            <button class="work-tab" type="button" role="tab" aria-selected="false" data-work-tab="2"><span class="work-tab-n">03</span><span class="work-tab-t">Handoffs &amp; updates</span></button>
           </div>
 
-          <div class="work-panel">
-            <div class="work-copy">
-              <div class="work-copy-item is-active" data-work-copy="0">
-                <div class="work-k">Order / request intake</div>
-                <h3>A request comes in. Weld gets it ready.</h3>
-                <p>A customer emails a request like they always do. Weld reads it, pulls the details, checks what matters, and lines it up for your team to approve.</p>
-                <ul class="work-points">
-                  <li><span class="ic">&#10003;</span><span>Details pulled from the message</span></li>
-                  <li><span class="ic">&#10003;</span><span>Checked against the usual info</span></li>
-                  <li><span class="ic">&#10003;</span><span>Ready for a person to approve</span></li>
-                </ul>
-              </div>
-              <div class="work-copy-item" data-work-copy="1">
-                <div class="work-k">Follow-ups</div>
-                <h3>Nothing slips through the cracks.</h3>
-                <p>The check-ins nobody has time for get handled. Weld keeps track of what’s waiting and drafts the follow-up so the work keeps moving.</p>
-                <ul class="work-points">
-                  <li><span class="ic">&#10003;</span><span>Waiting items tracked</span></li>
-                  <li><span class="ic">&#10003;</span><span>Follow-up drafted in your voice</span></li>
-                  <li><span class="ic">&#10003;</span><span>You approve before it goes out</span></li>
-                </ul>
-              </div>
-              <div class="work-copy-item" data-work-copy="2">
-                <div class="work-k">Updates &amp; handoffs</div>
-                <h3>The right people know what’s next.</h3>
-                <p>When something changes, Weld drafts the update and moves the handoff forward — so your team isn’t chasing status across inboxes and spreadsheets.</p>
-                <ul class="work-points">
-                  <li><span class="ic">&#10003;</span><span>Status pulled together</span></li>
-                  <li><span class="ic">&#10003;</span><span>Update drafted for the team</span></li>
-                  <li><span class="ic">&#10003;</span><span>Clear next step, every time</span></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="work-visual">
-              <div class="work-video-frame">
+          <div class="work-stage">
+            <div class="work-visual work-visual--big">
+              <div class="work-video-frame work-video-frame--big">
                 <div class="work-video-bar">
                   <div class="left"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="label" id="workVideoLabel">Request intake</span></div>
-                  <span class="tag">Example</span>
+                  <div class="work-video-bar-right">
+                    <span class="tag tag-live"><span class="tag-live-dot"></span>Live example</span>
+                  </div>
                 </div>
-                <div class="work-video-stage">
+                <div class="work-video-stage work-video-stage--big">
                   <video class="work-video is-active" data-work-video="0" autoplay muted loop playsinline preload="metadata" poster="videos/demo-poster.jpg">
                     <source src="videos/demos/order.mp4" type="video/mp4" />
                   </video>
@@ -722,46 +697,111 @@
                   </video>
                 </div>
               </div>
-              <p class="work-caption" id="workCaption">The request comes in, the details are handled, and a person approves before anything goes out.</p>
             </div>
+
+            <div class="work-copy work-copy--big">
+              <div class="work-copy-item is-active" data-work-copy="0">
+                <div class="work-copy-grid">
+                  <div class="work-copy-main">
+                    <div class="work-k">Order / request intake</div>
+                    <h3>A request comes in. <span class="serif">Weld gets it ready.</span></h3>
+                    <p>A customer emails a request like they always do. Weld reads it, pulls the details, checks what matters, and lines it up for your team to approve.</p>
+                  </div>
+                  <ul class="work-points work-points--big">
+                    <li><span class="ic">&#10003;</span><span>Details pulled from the message</span></li>
+                    <li><span class="ic">&#10003;</span><span>Checked against the usual info</span></li>
+                    <li><span class="ic">&#10003;</span><span>Ready for a person to approve</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="work-copy-item" data-work-copy="1">
+                <div class="work-copy-grid">
+                  <div class="work-copy-main">
+                    <div class="work-k">Follow-ups</div>
+                    <h3>Nothing slips through <span class="serif">the cracks.</span></h3>
+                    <p>The check-ins nobody has time for get handled. Weld keeps track of what’s waiting and drafts the follow-up so the work keeps moving.</p>
+                  </div>
+                  <ul class="work-points work-points--big">
+                    <li><span class="ic">&#10003;</span><span>Waiting items tracked</span></li>
+                    <li><span class="ic">&#10003;</span><span>Follow-up drafted in your voice</span></li>
+                    <li><span class="ic">&#10003;</span><span>You approve before it goes out</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="work-copy-item" data-work-copy="2">
+                <div class="work-copy-grid">
+                  <div class="work-copy-main">
+                    <div class="work-k">Updates &amp; handoffs</div>
+                    <h3>The right people know <span class="serif">what’s next.</span></h3>
+                    <p>When something changes, Weld drafts the update and moves the handoff forward — so your team isn’t chasing status across inboxes and spreadsheets.</p>
+                  </div>
+                  <ul class="work-points work-points--big">
+                    <li><span class="ic">&#10003;</span><span>Status pulled together</span></li>
+                    <li><span class="ic">&#10003;</span><span>Update drafted for the team</span></li>
+                    <li><span class="ic">&#10003;</span><span>Clear next step, every time</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p class="work-caption" id="workCaption">A sample request comes in, the details are handled, and a person approves before anything goes out. Example workflow &mdash; no real customer data.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="services">
+    <section class="section takeoff-section" id="services">
       <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">What we handle</div>
-          <h2>The work that keeps <span class="serif">piling up.</span></h2>
-          <p>Every operation has the same kind of drag: messages, follow-ups, updates, paperwork. Weld takes the repeatable parts off your team’s plate.</p>
+        <div class="section-head takeoff-head">
+          <div class="eyebrow">What we take off your plate</div>
+          <h2>What we take off <span class="serif">your team's plate.</span></h2>
+          <p>For office teams at growing Indianapolis businesses. We build one thing at a time, around the desk that needs it most.</p>
         </div>
 
-        <div class="work-grid">
-          <div class="panel work-card">
-            <div class="work-num">01</div>
-            <h3>Requests &amp; intake</h3>
-            <p>A request comes in by email or message. Weld reads it, pulls out the details, and gets it ready for the next step.</p>
-            <div class="arrow">&rarr;</div>
+        <div class="takeoff-grid">
+          <article class="panel takeoff-card">
+            <div class="takeoff-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity=".25"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            </div>
+            <h3>Requests from email</h3>
+            <p>A customer emails a request, like they always do. Weld reads it, pulls the details, lines it up in your system, and someone on your team clicks approve.</p>
+            <a class="takeoff-link" href="book/">Talk through request intake <span aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <article class="panel takeoff-card">
+            <div class="takeoff-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            </div>
+            <h3>Quotes, follow-ups &amp; updates</h3>
+            <p>The check-ins nobody has time for. Weld keeps track of what’s waiting, drafts the follow-up, and keeps status moving so nothing slips.</p>
+            <a class="takeoff-link" href="book/">Talk through follow-ups <span aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <article class="panel takeoff-card">
+            <div class="takeoff-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M7 11h10"/></svg>
+            </div>
+            <h3>Invoices &amp; paperwork</h3>
+            <p>The copy-paste, the sorting, the “did anyone do this yet?” work. Weld matches the details, prepares the next step, and a person approves it.</p>
+            <a class="takeoff-link" href="book/">Talk through paperwork <span aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <article class="panel takeoff-card">
+            <div class="takeoff-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Handoffs between people</h3>
+            <p>When something changes, the right people know. Weld keeps notes, status, and handoffs moving between the inbox, spreadsheets, and tools you already use.</p>
+            <a class="takeoff-link" href="book/">Talk through handoffs <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        </div>
+
+        <div class="takeoff-bottom panel">
+          <div class="takeoff-bottom-copy">
+            <div class="eyebrow">Works with what you already run</div>
+            <p class="takeoff-tools">Gmail &middot; Outlook &middot; Google Sheets &middot; Excel &middot; Google Drive &middot; Slack &middot; QuickBooks &middot; your CRM &middot; shared drives</p>
+            <p class="takeoff-tools-note">Your system stays the system of record. Weld does the busywork around it, and your person approves. Nothing to replace.</p>
           </div>
-          <div class="panel work-card">
-            <div class="work-num">02</div>
-            <h3>Follow-ups</h3>
-            <p>The check-ins nobody has time for. Weld keeps track of what’s waiting and drafts the follow-up so nothing slips.</p>
-            <div class="arrow">&rarr;</div>
-          </div>
-          <div class="panel work-card">
-            <div class="work-num">03</div>
-            <h3>Updates &amp; handoffs</h3>
-            <p>When something changes, the right people know. Weld keeps status, notes, and handoffs moving between the tools you use.</p>
-            <div class="arrow">&rarr;</div>
-          </div>
-          <div class="panel work-card">
-            <div class="work-num">04</div>
-            <h3>Paperwork &amp; busywork</h3>
-            <p>The copy-paste, the sorting, the “did anyone do this yet?” work. Weld handles the routine so your team can handle the real work.</p>
-            <div class="arrow">&rarr;</div>
-          </div>
+          <a class="pill ghost" href="book/">See what fits your desk</a>
         </div>
       </div>
     </section>
@@ -869,6 +909,63 @@
       </div>
     </section>
 
+    <section class="section stories-section" id="stories">
+      <div class="container">
+        <div class="stories-layout">
+          <div class="stories-copy">
+            <div class="eyebrow">Stories</div>
+            <h2>Rolling out in <span class="serif">Indianapolis.</span></h2>
+            <p class="stories-lead">Weld is just getting started with Indianapolis businesses. We're looking for a small number of local teams who want the busywork off their desk &mdash; and want to be the first stories we tell.</p>
+            <div class="stories-points">
+              <div class="stories-point">
+                <span class="stories-point-mark" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <strong>Built in Indianapolis</strong>
+                  <p>Local, hands-on, and close to the work. We&rsquo;d rather be in the room than on a slide deck.</p>
+                </div>
+              </div>
+              <div class="stories-point">
+                <span class="stories-point-mark" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div>
+                  <strong>We&rsquo;d love to work with you</strong>
+                  <p>If your team is buried in requests, follow-ups, and desk work, we want to hear about it. The first walkthrough is free.</p>
+                </div>
+              </div>
+            </div>
+            <div class="stories-actions">
+              <a class="pill" href="book/">Book a free walkthrough</a>
+              <a class="text-link" href="tel:+13178839690">Or call (317) 883-9690</a>
+            </div>
+          </div>
+
+          <div class="panel stories-card">
+            <div class="stories-card-top">
+              <span class="stories-badge">Indianapolis rollout</span>
+              <span class="stories-badge subtle">Early partners wanted</span>
+            </div>
+            <div class="stories-card-body">
+              <p class="stories-quote">&ldquo;We&rsquo;re building Weld with the kind of businesses Indianapolis actually runs on &mdash; the ones where good people are still moving work by hand because nobody had time to fix the system.&rdquo;</p>
+              <div class="stories-card-foot">
+                <div class="founder-sig-mark" aria-hidden="true">Y</div>
+                <div class="stories-card-person">
+                  <strong>Yonis Ali</strong>
+                  <span>Founder, Weld</span>
+                </div>
+              </div>
+            </div>
+            <div class="stories-card-note">
+              <span class="stories-card-note-dot" aria-hidden="true"></span>
+              <span>Your story could be here. No case studies yet &mdash; just honest work, done well.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="container">
         <div class="section-head">
@@ -965,6 +1062,7 @@
             <h4>Site</h4>
             <a href="#work">See it work</a>
             <a href="#how">How it works</a>
+            <a href="#stories">Stories</a>
             <a href="old/">Previous version</a>
           </div>
         </div>
@@ -1146,17 +1244,6 @@
     // make sure hero video autoplays
     (function(){
       document.querySelectorAll('video[autoplay]').forEach(v => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(()=>{}); });
-    })();
-
-    // Static mock approve button micro-interaction
-    (function(){
-      const b = document.getElementById('mockApproveBtn');
-      if (!b) return;
-      b.addEventListener('click', () => {
-        b.textContent = 'Approved';
-        b.style.background = '#cfead8';
-        setTimeout(() => { b.textContent = 'Approve'; b.style.background = ''; }, 1200);
-      });
     })();
   </script>
 </body>

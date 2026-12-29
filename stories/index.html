@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stories | Weld</title>
+  <meta name="description" content="Weld is rolling out in Indianapolis. We're looking for local businesses who want the busywork off their desk and want to be one of our first stories." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23110f0d'/%3E%3Ctext x='16' y='21' font-size='16' text-anchor='middle' fill='%23f2c06a' font-family='Georgia,serif'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0a09;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--text:#f5f1eb;--muted:rgba(245,241,235,.72);--soft:rgba(245,241,235,.54);--accent:#f2c06a;--max:1180px}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(calc(100% - 48px),var(--max));margin:0 auto}
+    .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:rgba(245,241,235,.82)}
+    .nav{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:rgba(11,10,9,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:20}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:inline-flex;align-items:center;gap:12px;font-weight:700}
+    .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,#2a2622,#141312);border:1px solid rgba(255,255,255,.12);color:var(--accent);font-family:'Instrument Serif',Georgia,serif;font-size:20px;font-style:italic;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+    .brand-name{font-size:18px;text-transform:lowercase}
+    .nav-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#f5f1eb;color:#141210;font-size:15px;font-weight:600;border:1px solid #f5f1eb;cursor:pointer;transition:transform .2s ease,background .2s ease;white-space:nowrap}
+    .pill:hover{transform:translateY(-1px);background:#fff}
+    .pill.ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.14)}
+    .pill.ghost:hover{background:rgba(255,255,255,.1)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,241,235,.66)}
+    .eyebrow::before{content:"";width:28px;height:1px;background:rgba(242,192,106,.8)}
+    .hero{padding:84px 0 40px;position:relative;overflow:hidden}
+    .glow{position:absolute;width:620px;height:620px;right:-80px;top:0;border-radius:50%;background:radial-gradient(circle,rgba(242,192,106,.14) 0%,rgba(242,192,106,0) 68%);pointer-events:none;filter:blur(10px)}
+    .hero-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:end;position:relative;z-index:1}
+    h1{margin:16px 0 0;font-size:clamp(2.4rem,5.8vw,5rem);line-height:.96;letter-spacing:-.055em;font-weight:600;max-width:860px;text-wrap:balance}
+    .lead{margin:24px 0 0;font-size:20px;line-height:1.85;color:var(--muted);max-width:700px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .hero-note{margin-top:18px;font-size:14px;line-height:1.75;color:rgba(245,241,235,.5);max-width:560px}
+    .card{padding:34px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 90px rgba(0,0,0,.35)}
+    .badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(242,192,106,.1);border:1px solid rgba(242,192,106,.2);color:#f6d89a;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .quote{margin:20px 0 0;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.65;color:rgba(245,241,235,.86);font-family:'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+    .person{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+    .person-mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#2a2622,#141312);border:1px solid rgba(255,255,255,.12);color:var(--accent);font-family:'Instrument Serif',Georgia,serif;font-size:24px;font-style:italic;flex:0 0 auto}
+    .person strong{display:block;font-size:16px;font-weight:600;color:#f5f1eb}
+    .person span{display:block;margin-top:4px;font-size:14px;color:rgba(245,241,235,.58)}
+    .section{padding:34px 0 96px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .panel{padding:28px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+    .panel h2,.panel h3{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.03em;font-weight:600}
+    .panel p{margin:14px 0 0;font-size:15px;line-height:1.85;color:var(--muted)}
+    .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(242,192,106,.08);border:1px solid rgba(242,192,106,.16);color:var(--accent);margin-bottom:20px}
+    .cta{padding:0 0 96px}
+    .cta-box{padding:34px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .cta-box h2{margin:14px 0 0;font-size:clamp(2rem,4.5vw,3.6rem);line-height:1.05;letter-spacing:-.04em;font-weight:600;max-width:760px}
+    .cta-box p{margin:16px 0 0;font-size:17px;line-height:1.8;color:var(--muted);max-width:680px}
+    .footer{padding:28px 0 44px;color:rgba(245,241,235,.42);font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .footer a:hover{color:rgba(245,241,235,.78)}
+    @media (max-width:980px){.hero-layout,.grid{grid-template-columns:1fr}}
+    @media (max-width:640px){.container{width:min(calc(100% - 40px),var(--max))}.hero{padding:58px 0 28px}.lead{font-size:17px}.hero-actions{flex-direction:column;align-items:flex-start}.hero-actions .pill{width:100%;max-width:320px}.card,.panel,.cta-box{padding:24px}.nav-actions .pill.ghost{display:none}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../" aria-label="Weld home">
+        <span class="mark">W</span>
+        <span class="brand-name">weld</span>
+      </a>
+      <div class="nav-actions">
+        <a class="pill ghost" href="tel:+13178839690">Call (317) 883-9690</a>
+        <a class="pill" href="../book/">Book a walkthrough</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div>
+          <div class="eyebrow">Stories</div>
+          <h1>Rolling out in <span class="serif">Indianapolis.</span></h1>
+          <p class="lead">Weld is just getting started with Indianapolis businesses. We&rsquo;re looking for a small number of local teams who want the busywork off their desk and want to be one of the first stories we tell.</p>
+          <div class="hero-actions">
+            <a class="pill" href="../book/">Book a free walkthrough</a>
+            <a class="pill ghost" href="tel:+13178839690">Call (317) 883-9690</a>
+          </div>
+          <p class="hero-note">No case studies yet. No made-up results. Just honest work, built around the way your team actually operates.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Early partners wanted</span>
+          <p class="quote">&ldquo;We&rsquo;re building Weld with the kind of businesses Indianapolis actually runs on &mdash; the ones where good people are still moving work by hand because nobody had time to fix the system.&rdquo;</p>
+          <div class="person">
+            <div class="person-mark" aria-hidden="true">Y</div>
+            <div>
+              <strong>Yonis Ali</strong>
+              <span>Founder, Weld &middot; Indianapolis, Indiana</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <div class="panel">
+            <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h3>Local and hands-on</h3>
+            <p>Built in Indianapolis. We&rsquo;d rather be in the room seeing how the work actually gets done than sending over a slide deck.</p>
+          </div>
+          <div class="panel">
+            <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+            <h3>Start with one desk</h3>
+            <p>We watch one real workflow, figure out what&rsquo;s worth handing off, and give you a clear plan and price before anything is built.</p>
+          </div>
+          <div class="panel">
+            <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>We&rsquo;d love to work with you</h3>
+            <p>If your team is buried in requests, follow-ups, and desk work, we want to hear about it. The first walkthrough is free and there&rsquo;s no pressure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <div class="eyebrow">Get started</div>
+            <h2>Your story could <span class="serif">start here.</span></h2>
+            <p>One desk. One clear plan. A real person still approves the important stuff.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="pill" href="../book/">Book a free walkthrough</a>
+            <a class="pill ghost" href="tel:+13178839690">Call (317) 883-9690</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Weld. Indianapolis, Indiana.</span>
+      <span><a href="../">Home</a> &nbsp;&middot;&nbsp; <a href="../book/">Book a call</a></span>
+    </div>
+  </footer>
+</body>
+</html>
