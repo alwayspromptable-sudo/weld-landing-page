@@ -1008,7 +1008,7 @@
       });
     });
 
-    // Hero interactive demo (Peekgentic-style flow, Alven-style auto pacing + actual clicking)
+    // Hero interactive demo (auto pacing + click interaction)
     (function(){
       const steps = Array.from(document.querySelectorAll('[data-demo-step]'));
       const screens = Array.from(document.querySelectorAll('[data-demo-screen]'));
@@ -1103,7 +1103,7 @@
       window.addEventListener('resize', () => placeCursorForStep(idx));
     })();
 
-    // Work showcase tabs + autoplay videos (Peekgentic demo section feel)
+    // Work showcase tabs + autoplay videos
     (function(){
       const tabs = Array.from(document.querySelectorAll('[data-work-tab]'));
       const copies = Array.from(document.querySelectorAll('[data-work-copy]'));
